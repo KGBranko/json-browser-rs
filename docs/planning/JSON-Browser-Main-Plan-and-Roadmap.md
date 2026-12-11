@@ -8,7 +8,7 @@
 
 **P1 developer preview finished on 5 December 2026.** All nine acceptance items are covered within their recorded scopes. The preview remains internal. [P1 acceptance register](Developer-Preview-Plan.md#acceptance-register-and-manual-handoff)
 
-**OS1 public developer preview started on 6 December 2026.** The selected release is the default browser from source. Its minimum covers running, authoring, persisting and exchanging data in a version-1 JSON application. The [release plan](active/os1-public-preview/Release-Plan.md) tracks repository review, candidate verification and publication. P1 retains its original acceptance record.
+**OS1 public developer preview was published on 11 December 2026.** [v0.1.0-preview.1](https://github.com/KGBranko/json-browser-rs/releases/tag/v0.1.0-preview.1) ships the default browser from source. It covers running and authoring version-1 JSON applications, saving state and exchanging data with a server. The [release record](verification/os1-public-preview/Release-Plan.md) distinguishes native Windows checks on `b154bf7` from verification of the released tag at `11f3408`. Development continues on the public `main` branch.
 
 The completed phase includes the native JSON browser foundation, [M8-M13 application acceptance](finished/m8-m13-application-features/Acceptance.md), local EX1-EX4 extension proofs, EX5's language/independent-agent reproduction and the subsequently selected EX6-EX13 package/checker/signature work. The [planning index](README.md) and completed milestone table retain their evidence.
 
@@ -106,7 +106,7 @@ The [P1 plan and acceptance register](Developer-Preview-Plan.md) turns the 20 Oc
 
 P1.1-P1.6 are finished within their recorded scopes; Branko accepted the second-PC and agent evidence for P1.7/B4. P1.8's [typed component contract](../COMPONENT_PILOT.md) and [runtime implementation](finished/p1-developer-preview/P1.8-Component-Implementation.md) are complete within recorded local Windows scope. The [independent-agent trial](finished/p1-developer-preview/P1.8-Independent-Author.md) passed C1 on the frozen Windows executable. Keep core invariants, existing rendering choices and layer boundaries. Hosted CI is deferred; the prepared Windows/Linux jobs have no hosted result and do not count as native acceptance. P1.9 passed on the declared Ubuntu X11 desktop. The [acceptance register](Developer-Preview-Plan.md#acceptance-register-and-manual-handoff) records the scope of each result.
 
-The dual license is selected. Public distribution still requires enabling and checking the selected security form. Hosted CI/clean hosted runner reproduction is deferred until the maintainer selects its resumption. Do not silently substitute evidence or enlarge acceptance when a prerequisite is unavailable. Bookmarks, tabs, broader distribution, stable SDK promises and speculative engine/rendering changes remain outside P1 acceptance.
+P1 established the dual license and reporting policy. GitHub private vulnerability reporting is enabled. OS1 still needs confirmation that a signed-in non-maintainer can open the form. Hosted CI/clean hosted runner reproduction is deferred until the maintainer selects its resumption. Do not silently substitute evidence or enlarge acceptance when a prerequisite is unavailable. Bookmarks, tabs, broader distribution, stable SDK promises and speculative engine/rendering changes remain outside P1 acceptance.
 
 ## Browser bookmarks
 
