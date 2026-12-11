@@ -273,7 +273,7 @@ Keep this umbrella directly at `docs/planning/Developer-Preview-Plan.md`, as Bra
 | Decision or prerequisite | Needed by | Handling |
 | --- | --- | --- |
 | Next implementation batch | Future work | [Browser bookmarks](finished/b1-browser-bookmarks/Bookmarks.md) was selected separately after P1. |
-| License choice and security-report contact | P1.4/P1.7 | Branko selected MIT OR Apache-2.0 and GitHub private vulnerability reporting on 20 October 2026. Repository is currently private; enable/check the form before public distribution. |
+| License choice and security-report contact | P1.4/P1.7 | Branko selected MIT OR Apache-2.0 and GitHub private vulnerability reporting on 20 October 2026. The repository was private during P1. The [OS1 release record](verification/os1-public-preview/Release-Plan.md) tracks verification of the reporting form on the public repository. |
 | Hosted CI availability and declared Windows toolchain | Deferred | Branko deferred hosted execution on 20 October 2026. Keep the prepared workflow manual-only; record actual runners/results if execution is later resumed. Local checks remain required. |
 | Loopback implementation across source/client/workers/storage | P1.6 | Implement the explicit origin/lifecycle rules above without relaxing ordinary clients or shared document syntax. |
 | Clean Windows environment, Python for API exercises and human application author | P1.7 | B4 accepted within its revised scope. The trial record distinguishes human observations and agent checks. |

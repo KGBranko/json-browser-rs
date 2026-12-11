@@ -8,7 +8,7 @@ The [main plan and roadmap](JSON-Browser-Main-Plan-and-Roadmap.md) remains the e
 
 **P1 developer preview finished on 5 December 2026.** All nine acceptance items have recorded outcomes. The register identifies the revised scopes for hosted CI and the Windows trial, the independent-agent component trial, and the Linux desktop used for verification. [P1 acceptance register](Developer-Preview-Plan.md#acceptance-register-and-manual-handoff)
 
-**OS1 public preview is in progress.** On 6 December 2026 Branko selected open-source publication as the next goal. The [release plan](active/os1-public-preview/Release-Plan.md) defines the minimum default browser, records the first publication checks and tracks the source release through public access.
+**OS1 public preview was published on 11 December 2026.** The [source pre-release](https://github.com/KGBranko/json-browser-rs/releases/tag/v0.1.0-preview.1) at `11f3408` passed an anonymous clone, Windows build, journal validation and a native journal restart check. The [release record](verification/os1-public-preview/Release-Plan.md) covers the tested revisions and the remaining private reporting check.
 
 The [main roadmap's remaining optional directions](JSON-Browser-Main-Plan-and-Roadmap.md#optional-future-work-unselected) and P1's later-options table stay outside the planned preview acceptance. Signed EX3 consumers remain an optional proposal; no EX14 is selected. Existing verification limits do not create new acceptance tasks for the closed foundation phase.
 
@@ -25,7 +25,8 @@ docs/planning/
   Developer-Preview-Plan.md              # P1 umbrella and acceptance register
   active/
     vrt1-page-fidelity/                   # gaps from the VRT conversion
-    os1-public-preview/                   # first open-source release
+  verification/
+    os1-public-preview/                   # private report form check
   finished/
     b23-middle-click-autoscroll/          # scroll relative to the click point
     b22-viewport-culling/                 # skip offscreen drawing
@@ -73,7 +74,7 @@ docs/planning/
 
 | Workstream | Current status | Entry point |
 | --- | --- | --- |
-| OS1 public preview | In progress | [Release plan and candidate checks](active/os1-public-preview/Release-Plan.md) |
+| OS1 public preview | Published, signed-in reporter check pending | [Release and verification record](verification/os1-public-preview/Release-Plan.md) |
 | VRT page fidelity | Typography, responsive layout and section navigation checked on Windows. Display 2 checks cover external link handoffs, SVG, row grouping, a slow-connection comparison for visible images and Find in page on VRT and the task manager. Section-link Back and Forward passed at both zoom levels and preserved a field edit on a separate page. VRT and a second page matched their local typography over slow HTTPS at 100% and 200%. Receiving-app verification remains open. | [Gap plan, evidence and manual checks](active/vrt1-page-fidelity/Plan.md) |
 | Named styles | Finished on 6 December 2026 | [Scope and verification](finished/b17-named-styles/Named-Styles.md) |
 | Document alerts | Finished on 6 December 2026 | [Scope and verification](finished/b18-document-alerts/Document-Alerts.md) |

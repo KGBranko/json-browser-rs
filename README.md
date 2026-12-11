@@ -385,7 +385,9 @@ for preview packaging. No release archive is produced by contributor CI.
 
 This source preview starts a new Git history. Earlier commit IDs in the documentation refer to the original development history.
 
-The current workstream is the [first open-source developer preview](docs/planning/active/os1-public-preview/Release-Plan.md). The first release is scoped to the default browser built from source.
+Development continues on `main` in [KGBranko/json-browser-rs](https://github.com/KGBranko/json-browser-rs). Start a branch from `main` for each change and follow the [contributor guide](CONTRIBUTING.md) to test it and open a pull request.
+
+For the first published source preview, use [v0.1.0-preview.1](https://github.com/KGBranko/json-browser-rs/releases/tag/v0.1.0-preview.1). The [release record](docs/planning/verification/os1-public-preview/Release-Plan.md) lists the tested revisions and the remaining verification step.
 
 The optional [reusable component pilot](experiments/component-pilot/README.md)
 adds declared typed properties/events, independently bound ratings, generated
