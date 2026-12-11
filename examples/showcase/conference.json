@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "title": "Fold 27 — Design conference in Vienna",
+  "fonts": {"Manrope": "assets/manrope.ttf"},
+  "defaultFontFamily": "Manrope",
+  "colors": {
+    "ink": "#16231F",
+    "paper": "#F5F4EE",
+    "pine": "#124C40",
+    "lime": "#DAFA78",
+    "rule": "#C6CFC6"
+  },
+  "styles": {
+    "wordmark": {"color": "ink", "fontSize": 24, "fontWeight": 800, "letterSpacing": {"em": -0.06}},
+    "nav": {"color": "ink", "fontSize": 14, "fontWeight": 700},
+    "hero": {
+      "color": "paper", "fontWeight": 800, "letterSpacing": {"em": -0.063}, "lineHeight": 0.97,
+      "fluidFontSize": [
+        {"upTo": 544, "min": 32, "max": 94, "viewportPercent": 17.6},
+        {"min": 48, "max": 112, "viewportPercent": 8.9}
+      ]
+    },
+    "section": {
+      "color": "ink", "fontWeight": 800, "letterSpacing": {"em": -0.055}, "lineHeight": 1.1,
+      "fluidFontSize": {"min": 32, "max": 64, "viewportPercent": 5.2}
+    },
+    "caption": {"color": "pine", "fontSize": 12, "fontWeight": 800, "letterSpacing": 0.5},
+    "subheading": {"color": "ink", "fontWeight": 800, "fontSize": 21, "letterSpacing": -0.6, "lineHeight": 1.2},
+    "body": {"color": "ink", "fontWeight": 500, "fontSize": 15, "lineHeight": 1.45}
+  },
+  "layouts": {
+    "line": {"direction": "row", "alignItems": "center", "gap": 12},
+    "group": {"direction": "row", "keepTogether": true, "alignItems": "center", "gap": 8},
+    "section": {"maxWidth": 1240, "padding": 20, "gap": 20},
+    "split": {"direction": "grid", "columns": [1, 2], "stackAt": 630, "gap": 18}
+  },
+  "fragments": {
+    "brand": {
+      "type": "container", "layoutRef": "group",
+      "children": [
+        {"type": "image", "source": "assets/fold.svg", "width": 32, "height": 32},
+        {"type": "text", "text": "Fold 27", "styleRef": "wordmark"}
+      ]
+    },
+    "register": {
+      "type": "link", "href": "registration.json", "label": "Register for Fold 27",
+      "layoutRef": "group", "layout": {"padding": 11}, "style": {"background": "pine"},
+      "children": [
+        {"type": "text", "text": "Register   →", "styleRef": "nav", "style": {"color": "paper"}}
+      ]
+    },
+    "session": {
+      "type": "container", "style": {"background": "paper"},
+      "layout": {"direction": "grid", "columns": [1, 4], "padding": 12, "gap": 10, "stackAt": 320},
+      "children": [
+        {"type": "text", "text": {"$prop": "time"}, "style": {"fontSize": 16, "fontWeight": 800, "color": "pine"}},
+        {"type": "container", "layout": {"gap": 3}, "children": [
+          {"type": "text", "text": {"$prop": "title"}, "styleRef": "subheading"},
+          {"type": "text", "text": {"$prop": "detail"}, "styleRef": "body"}
+        ]}
+      ]
+    },
+    "speaker": {
+      "type": "container", "layout": {"gap": 10},
+      "children": [
+        {"type": "image", "source": {"$prop": "art"}, "width": 420, "height": 228, "responsive": true},
+        {"type": "text", "text": {"$prop": "field"}, "styleRef": "caption"},
+        {"type": "text", "text": {"$prop": "name"}, "styleRef": "subheading", "headingLevel": 3},
+        {"type": "text", "text": {"$prop": "bio"}, "styleRef": "body"}
+      ]
+    },
+    "question": {
+      "type": "container", "style": {"background": "paper"},
+      "children": [
+        {
+          "type": "disclosure", "summary": {"$prop": "question"}, "layout": {"padding": 10},
+          "style": {"background": "paper", "color": "pine", "fontSize": 17, "fontWeight": 800},
+          "children": [{"type": "text", "text": {"$prop": "answer"}, "styleRef": "body"}]
+        }
+      ]
+    }
+  },
+  "root": {
+    "type": "container", "style": {"background": "paper"},
+    "children": [
+      {
+        "type": "container", "layoutRef": "line", "layout": {"maxWidth": 1240, "padding": 16},
+        "children": [
+          {"type": "fragment", "use": "brand"},
+          {"type": "container", "children": []},
+          {"type": "link", "text": "Program", "target": "program", "styleRef": "nav"},
+          {"type": "link", "text": "Speakers", "target": "speakers", "styleRef": "nav"},
+          {"type": "link", "text": "FAQ", "target": "faq", "styleRef": "nav"},
+          {"type": "fragment", "use": "register"}
+        ]
+      },
+      {
+        "type": "container", "layout": {"maxWidth": 1240, "direction": "grid", "columns": [1, 1], "stackAt": 544},
+        "style": {"background": "pine"},
+        "children": [
+          {
+            "type": "container", "layout": {"direction": "row", "alignItems": "center", "padding": 20},
+            "children": [
+              {"type": "container", "layout": {"gap": 14}, "children": [
+                {"type": "container", "layoutRef": "group", "children": [
+                  {"type": "image", "source": "assets/event-star.svg", "width": 24, "height": 24},
+                  {"type": "text", "text": "17.09.27   /   HALLE NORD, VIENNA", "styleRef": "caption", "style": {"color": "paper", "letterSpacing": 0.2}}
+                ]},
+                {"type": "container", "headingLevel": 1, "id": "intro", "label": "From page to place.", "children": [
+                  {"type": "text", "text": "From page", "styleRef": "hero"},
+                  {"type": "text", "text": "to place.", "styleRef": "hero", "style": {"color": "lime"}}
+                ]},
+                {
+                  "type": "text", "text": "A conference on graphic design, type and architecture.",
+                  "style": {"color": "paper", "fontWeight": 500, "lineHeight": 1.3, "fluidFontSize": {"min": 15, "max": 25, "viewportPercent": 2.45}}
+                }
+              ]}
+            ]
+          },
+          {
+            "type": "image", "source": "assets/hall.jpg", "width": 600, "height": 500, "responsive": true,
+            "fit": "cover", "alt": "A folded concrete roof over the orange steps of Halle Nord"
+          }
+        ]
+      },
+      {
+        "type": "container", "layoutRef": "section",
+        "children": [
+          {
+            "type": "container", "layoutRef": "split",
+            "children": [
+              {"type": "container", "layout": {"gap": 10}, "children": [
+                {"type": "text", "text": "Program", "id": "program", "headingLevel": 2, "styleRef": "section"},
+                {"type": "text", "text": "17 September 2027", "styleRef": "body", "style": {"fontWeight": 800}},
+                {"type": "text", "text": "Halle Nord, Vienna", "styleRef": "body"}
+              ]},
+              {"type": "container", "style": {"background": "rule"}, "layout": {"gap": 1}, "children": [
+                {"type": "fragment", "use": "session", "props": {"time": "09:00", "title": "Doors open", "detail": "Pick up your badge and a coffee in the foyer."}},
+                {"type": "fragment", "use": "session", "props": {"time": "10:00", "title": "What a fold can do", "detail": "Nela Verin unfolds a city map, a concert poster and a book with no spine."}},
+                {"type": "fragment", "use": "session", "props": {"time": "11:15", "title": "Letters at walking speed", "detail": "Jo Pinter tests a typeface on a busy station platform."}},
+                {"type": "fragment", "use": "session", "props": {"time": "12:15", "title": "Lunch and book fair", "detail": "Meet independent publishers in the courtyard."}},
+                {"type": "fragment", "use": "session", "props": {"time": "13:30", "title": "A building you can read", "detail": "Daria Kelm traces the route from the pavement to your seat."}},
+                {"type": "fragment", "use": "session", "props": {"time": "15:00", "title": "Print or Type workshop", "detail": "Make a two-colour poster with Nela or build a modular alphabet with Jo. Both sessions end at 17:00."}}
+              ]}
+            ]
+          },
+          {"type": "text", "text": "Speakers", "id": "speakers", "headingLevel": 2, "styleRef": "section"},
+          {
+            "type": "container", "layout": {"direction": "grid", "columns": [1, 1, 1], "stackAt": 630, "gap": 18},
+            "children": [
+              {"type": "fragment", "use": "speaker", "props": {
+                "art": "assets/event-print.svg", "name": "Nela Verin", "field": "GRAPHIC DESIGN   /   BRNO",
+                "bio": "Nela runs a print studio where a single sheet of paper can hold an entire festival program."
+              }},
+              {"type": "fragment", "use": "speaker", "props": {
+                "art": "assets/event-type.svg", "name": "Jo Pinter", "field": "TYPE   /   VIENNA",
+                "bio": "Jo draws letters for transit maps and street signs, testing each shape on the morning commute."
+              }},
+              {"type": "fragment", "use": "speaker", "props": {
+                "art": "assets/event-space.svg", "name": "Daria Kelm", "field": "ARCHITECTURE   /   BASEL",
+                "bio": "Daria turns old factories into public libraries, using colour and daylight to guide visitors."
+              }}
+            ]
+          },
+          {
+            "type": "container", "layoutRef": "split",
+            "children": [
+              {"type": "text", "text": "FAQ", "id": "faq", "headingLevel": 2, "styleRef": "section"},
+              {"type": "container", "style": {"background": "rule"}, "layout": {"gap": 1}, "children": [
+                {"type": "fragment", "use": "question", "props": {
+                  "question": "What does my pass include?",
+                  "answer": "Both passes cover all three talks, lunch and the book fair. Conference + workshop adds one afternoon session and all materials."
+                }},
+                {"type": "fragment", "use": "question", "props": {
+                  "question": "Can I attend both workshops?",
+                  "answer": "Print and Type run at the same time. Choose one when you register. Both welcome beginners."
+                }},
+                {"type": "fragment", "use": "question", "props": {
+                  "question": "Which language will speakers use?",
+                  "answer": "All talks and workshops are in English. The main hall has live captions."
+                }},
+                {"type": "fragment", "use": "question", "props": {
+                  "question": "Is there a step-free entrance?",
+                  "answer": "Use the glass doors beside the orange steps. A lift connects the foyer to the main hall and both workshop rooms."
+                }}
+              ]}
+            ]
+          }
+        ]
+      },
+      {
+        "type": "container", "style": {"background": "lime"},
+        "children": [
+          {"type": "container", "layoutRef": "line", "layout": {"maxWidth": 1240, "padding": 20}, "children": [
+            {"type": "container", "layout": {"gap": 10}, "children": [
+              {"type": "text", "text": "Join us in Vienna.", "headingLevel": 2, "styleRef": "section"},
+              {"type": "text", "text": "Conference €120   /   Conference + workshop €180", "styleRef": "body", "style": {"fontWeight": 700}}
+            ]},
+            {"type": "fragment", "use": "register"}
+          ]}
+        ]
+      },
+      {"type": "container", "layoutRef": "line", "layout": {"maxWidth": 1240, "padding": 16}, "children": [
+        {"type": "fragment", "use": "brand"},
+        {"type": "container", "children": []},
+        {"type": "link", "text": "Back to intro ↑", "target": "intro", "styleRef": "nav"},
+        {"type": "link", "href": "dashboard.json", "label": "Open the dashboard", "layoutRef": "group", "layout": {"padding": 10}, "children": [
+          {"type": "text", "text": "Dashboard →", "styleRef": "nav"}
+        ]}
+      ]}
+    ]
+  }
+}

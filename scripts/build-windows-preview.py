@@ -26,7 +26,7 @@ FALLBACK = {
     "clipboard-win@5.4.1": "clipboard-win",
     "taffy@0.11.0": "taffy",
 }
-EXAMPLES = ["hello", "scrolling", "inputs", "textarea", "controls", "dynamic",
+EXAMPLES = ["simple-page", "hello", "scrolling", "inputs", "textarea", "controls", "dynamic",
             "reading-journal", "task-manager", "task-manager-help", "packing-list"]
 DOCS = {
     "README.md": "docs/preview/README.md",

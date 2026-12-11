@@ -60,7 +60,8 @@ Review the exact graph and runtime for any later artifact configuration.
 | --- | --- |
 | `examples/assets/task-icon.png`, `task-board.png` | Repository example art introduced in M10 commit bf748d0; covered by the project's dual-license decision. Preserve the project licenses with shipped examples. |
 | `examples/assets/animated.png`, `oversized.png` | Synthetic parser/image rejection fixtures introduced in the same M10 commit. Keep available to source/tests; they are not required user preview art. |
-| Fonts | The browser can use system and document fonts. No font files are bundled in this repository. Reassess notices if a release starts bundling fonts. |
+| [Manrope](../examples/showcase/assets/manrope.ttf) | The Fold 27 examples bundle the unmodified variable font from [Google Fonts](https://github.com/google/fonts/tree/main/ofl/manrope), renamed from `Manrope[wght].ttf`. Copyright 2018 The Manrope Project Authors. Keep the [SIL Open Font License 1.1 and copyright](../examples/showcase/assets/OFL.txt) with the font. The current internal Windows archive omits this folder. |
+| [Fold 27 artwork](../examples/showcase/README.md#assets-and-reuse) | Original SVGs, an AI-generated fictional venue image and still previews rendered from the three documents. No third-party conference page or event assets are included. |
 | Optional VS Code extension | The [npm lockfile](../editors/vscode-fragments/package-lock.json) pins Microsoft's `jsonc-parser` 3.3.1 (MIT) separately from Cargo. Its source is not vendored. Keep the package's `LICENSE.md` with any separately distributed extension that includes it. |
 | EX5 C source and generated binding/build outputs | Optional C experiments are outside the default preview. Review their builder/reference sources and preserve generated binding notices with any separately distributed C experiment. |
 

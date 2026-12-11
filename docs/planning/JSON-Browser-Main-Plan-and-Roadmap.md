@@ -212,6 +212,14 @@ Back and Forward restore reading position and focus after an in-page link. The d
 
 The VRT page conversion identified five gaps. The five implemented slices cover typography and local fonts, responsive layout, section navigation, external links and static SVG artwork. Hosted pages can now use the same packaged fonts as local documents. The [gap plan](active/vrt1-page-fidelity/Plan.md) records the Windows comparisons and the remaining acceptance checks.
 
+## First application tutorial
+
+DX1 finished the three-example walkthrough and Windows checks on 11 December 2026. The [verification record](finished/dx1-first-application/README.md) distinguishes native observations from the deferred first-time developer trial. The ten-minute goal remains unmeasured.
+
+## Showcase examples
+
+DX2 delivered three [reusable conference examples](finished/dx2-hosted-examples/README.md) on 11 December 2026. Windows checks passed locally and over loopback. The maintainer then published the [live demos](../../examples/showcase/README.md#open-the-live-demos) on 2doworx. All three opened in JSON Browser on Windows.
+
 ## Optional future work (unselected)
 
 These are remaining directions beyond the completed foundation and developer preview. They are not required P1 acceptance, an ordered backlog or approved implementation batches. No EX14 is selected; signed EX3 consumer packages remain an optional proposal. P1's [later-options table](Developer-Preview-Plan.md#later-options-outside-p1-acceptance) records the bookmark selection and the remaining optional directions.

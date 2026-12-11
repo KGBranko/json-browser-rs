@@ -55,14 +55,17 @@ has moved, the browser names it and opens the remaining documents.
 
 ## Write an application
 
-Follow [your first application](../FIRST_APPLICATION.md) using the portable
-setup and the `$browser` variable above. Create your own counter in a fresh
-directory, validate/run it, edit its count/button/action, explicitly reload,
-introduce an unsupported property, and repair it. The tutorial gives each
-expected result. It also explains the difference between grammar validation and
-host/runtime checks. The [JSON format reference](../JSON_FORMAT.md) is supplied.
+Close the browser. In the same PowerShell terminal, copy the simple page and watch it for edits.
 
-For automatic reload, run `& $browser --watch .\counter.json` in your authoring directory. Try starting with a missing closing brace. The window should show the error, then display your counter when you restore the brace and save.
+```powershell
+if (!(Test-Path my-counter.page.json)) { Copy-Item examples/simple-page.json my-counter.page.json }
+& $browser --watch my-counter.page.json
+```
+
+Continue with [the first edit](../FIRST_APPLICATION.md#2-change-the-text-and-layout).
+Replace `cargo run --locked -p json-browser --` with `& $browser` throughout.
+For example, after closing the counter, run `& $browser --validate my-counter.page.json`.
+The archive includes the [JSON format reference](../JSON_FORMAT.md).
 
 Use Open or Ctrl+O to choose supplied examples. Long pages such as
 `examples/scrolling.json` have wheel/thumb/track and PageUp/PageDown scrolling.
@@ -130,7 +133,7 @@ data stays in `.preview-test-data`; neither exercise changes Windows settings.
 This archive contains default controls, local/public HTTPS documents, images,
 explicit API actions, selected persistence, bookmarks, mouse drag selection, local grammar validation and explicit
 loopback development. It contains no Wasm extension hosts/guests or packages,
-installer, updater, tabs or stable SDK. Linux/macOS and production
+installer, updater or stable SDK. Linux/macOS and production
 deployment are outside this Windows preview. Hosted CI remains deferred.
 
 Project terms are in LICENSE-MIT and LICENSE-APACHE; dependency/runtime texts are

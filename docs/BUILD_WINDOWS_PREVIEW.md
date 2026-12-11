@@ -46,10 +46,11 @@ promise of bit-identical archives across machines or dates.
 The explicit target directory overrides an inherited `CARGO_TARGET_DIR`, so the
 executable inspected and packaged is the one this command actually built.
 
-The archive supplies its own start guide, authoring/format references, nine local
-examples, task image assets, the Python reference API, project/dependency/runtime
-notice texts, BUILD-INFO.json and per-file SHA256SUMS. Only source-only links are
-rewritten to the recorded repository revision; shipped references stay local.
+The archive supplies its own start guide, authoring/format references, local
+examples including all three tutorial pages, task image assets, the Python
+reference API, project/dependency/runtime notice texts, BUILD-INFO.json and
+per-file SHA256SUMS. The builder keeps links to bundled files local and points
+other source links at the recorded repository revision.
 Uncommitted packaging changes remain identified as such.
 
 The builder traverses the locked default Windows graph using the existing notice

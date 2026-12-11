@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="184" viewBox="0 0 480 184">
+  <rect width="480" height="184" fill="#124C40"/>
+  <path fill="#FF714D" d="M0 0h90L0 90zm0 90L90 0v90zm0 0h90L0 180z"/>
+  <path fill="#16231F" d="M0 90l90-90L54 90zm0 90l90-90H54z"/>
+  <path fill="#DAFA78" d="M117 67c0-34 25-53 68-53s68 16 68 46c0 20-13 34-40 46l-31 13h71v36H117v-34l68-37c14-8 19-13 19-21s-6-13-18-13c-14 0-21 6-21 17zM261 17h131v34l-61 104h-57l65-100h-78z"/>
+  <path fill="#FF714D" d="M117 121l65-2-65 36zm222-66 53-38v34z"/>
+  <path fill="#16231F" d="M339 55l53-4-63 19z"/>
+  <g stroke="#F5F4EE" fill="none">
+    <path stroke-width="2" d="M418 17h42m-42 9h42m-42 14h42m-42 5h42m-42 16h42m-42 15h42m-42 7h42m-42 19h42m-42 13h42m-42 6h42m-42 15h42m-42 16h42"/>
+    <path stroke-width="6" d="M418 33h42m-42 20h42m-42 16h42m-42 24h42m-42 16h42m-42 19h42m-42 16h42"/>
+  </g>
+  <path fill="#DAFA78" d="M0 174h480v10H0z"/>
+  <path stroke="#16231F" stroke-width="2" d="M25 174h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12m10 0h12"/>
+  <g fill="#F5F4EE">
+    <circle cx="0" cy="174" r="10"/>
+    <circle cx="480" cy="174" r="10"/>
+  </g>
+</svg>
