@@ -1,6 +1,6 @@
 # JSON document format (version 1)
 
-Documents use `"version": 1`; other versions are rejected. [hello.json](../examples/hello.json) is a minimal example, and the [task manager](../examples/task-manager.json) demonstrates the application features. All unspecified fields, element types, actions and expression operators are rejected.
+Documents use `"version": 1`. See [a simple page](../examples/simple-page.json) for text and layout, [the counter](../examples/hello.json) for a button action and [the task manager](../examples/task-manager.json) for a larger application. The parser rejects other versions and all unspecified fields, element types, actions and expression operators.
 
 Start with the [first-application tutorial](FIRST_APPLICATION.md) for copy/run/edit/
 reload/error recovery, or [reading-journal.json](../examples/reading-journal.json)

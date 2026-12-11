@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "title": "My first application",
+  "root": {
+    "type": "container",
+    "layout": { "padding": 12, "gap": 8 },
+    "children": [
+      { "type": "text", "text": "Hello World", "style": { "fontSize": 28 } },
+      { "type": "text", "text": "This page has two lines of text." }
+    ]
+  }
+}

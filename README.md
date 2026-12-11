@@ -2,22 +2,25 @@
 
 JSON Browser runs desktop applications written in JSON. A single file can describe a form, connect its fields to a list, and choose which edits survive a restart. The Rust runtime opens local files and HTTPS documents in a native window.
 
-**Developer preview · v0.1.0-preview.1** · Build from source with Rust 1.99.0. The first example needs no server. See the [release notes](RELEASE_NOTES.md) for tested platforms and known limits.
+**Source preview** · [v0.1.0-preview.1 release notes](RELEASE_NOTES.md) · Rust 1.99.0
 
-## Try the reading journal
+[Setup](#setup) · [Build and run](#build-and-run) · [First application](docs/FIRST_APPLICATION.md) · [More screenshots and source](#explore-fold-27)
 
-With the [source build prerequisites](#setup) installed, run these commands from the repository root. The first checks the document and the second opens it.
+![JSON Browser showing the Fold 27 conference site with the event date, navigation and Halle Nord in Vienna](docs/screenshots/conference.jpg)
 
-```sh
-cargo run --locked -p json-browser -- --validate examples/reading-journal.json
-cargo run --locked -p json-browser -- examples/reading-journal.json
-```
+**Try the live demos** · [Conference site](https://2doworx.com/json-browser/conference.json) · [Production dashboard](https://2doworx.com/json-browser/dashboard.json) · [Registration form](https://2doworx.com/json-browser/registration.json)
 
-In **New book**, enter a title and choose **Add book**. Mark the book **Finished**, then select **Hide finished books** to filter it out. Close the window and run the second command again. The book reappears with **Finished** still checked because the journal saves its books and resets the filter.
+Copy a link address above. In JSON Browser, press **Ctrl+L**, paste the URL and press **Enter**. A regular web browser shows the JSON source.
 
-To build your own app, follow [Write your first application](docs/FIRST_APPLICATION.md). To try images, navigation and same-origin API requests, open the [task manager](examples/task-manager.json) and follow the [local API setup](#local-api-development).
+## Start locally
 
-Open the repository folder in VS Code for offline completion and diagnostics in example pages and `*.page.json` files. Other projects can use the same [editor setup](docs/JSON_FORMAT.md#editor-completion).
+**[Write your first application](docs/FIRST_APPLICATION.md)** in a text editor and a native browser window. Start with two lines of text, turn them into a counter, then see which edits survive a restart. All three examples run locally without a server.
+
+| Example | What to try |
+| --- | --- |
+| [Simple page](examples/simple-page.json) | Edit the heading and increase the space between the lines. |
+| [Counter](examples/hello.json) | Click **Increase count** and see how a button changes a label. |
+| [Reading journal](examples/reading-journal.json) | Add and finish a book. Restart to see the book return and the filter reset. |
 
 ## Setup
 
@@ -26,22 +29,62 @@ Install Git and [rustup](https://rustup.rs/). The repository pins Rust 1.99.0, r
 - **Windows x64.** The tested GNU setup uses matching MinGW tools. For an MSVC setup, install Visual Studio Build Tools with Desktop development with C++ and the Windows SDK. The [contributor guide](CONTRIBUTING.md#setup-and-first-check) covers both setups.
 - **Linux.** An earlier revision ran on Ubuntu 24.04.5 x86_64 with Xfce and Xorg. The [Linux setup record](docs/planning/finished/p1-developer-preview/P1.9-Linux-Verification.md#build-and-environment) lists the desktop packages used in that trial.
 
-If you already extracted the source, open a terminal in its root directory. Otherwise, clone the repository.
+Use the instructions and examples from the same checkout. If you downloaded `v0.1.0-preview.1`, follow the README and tutorial inside that release. Its examples predate this walkthrough.
+
+Open a terminal in the repository root, or clone the repository with the following commands.
 
 ```sh
 git clone https://github.com/KGBranko/json-browser-rs.git
 cd json-browser-rs
 ```
 
-Run the [journal commands](#try-the-reading-journal) above. Standard Rust installations need no helper. Maintainers with an existing workspace-local GNU toolchain in `.tools/` can instead enable it in PowerShell with `. .\scripts\use-local-rust.ps1`.
+## Build and run
+
+From the repository root, copy the simple page once so your edits leave the examples intact. In PowerShell, run the following commands. In a Linux shell, use `cp -n examples/simple-page.json my-counter.page.json` for the first line.
+
+```powershell
+if (!(Test-Path my-counter.page.json)) { Copy-Item examples/simple-page.json my-counter.page.json }
+cargo run --locked -p json-browser -- --watch my-counter.page.json
+```
+
+Cargo builds and opens the browser. When **Hello World** appears, leave the window open. Edit `my-counter.page.json` in your text editor and save to see changes immediately. **[Continue with the first edit](docs/FIRST_APPLICATION.md#2-change-the-text-and-layout)**. The terminal becomes available again when you close the window.
+
+Open the repository folder in VS Code for offline completion and diagnostics in example pages and `*.page.json` files. Other editors work too. See [editor setup](docs/JSON_FORMAT.md#editor-completion).
+
+## Try the reading journal
+
+For a complete app, close any running example and run these commands from the repository root. The first checks the document and the second opens it.
+
+```sh
+cargo run --locked -p json-browser -- --validate examples/reading-journal.json
+cargo run --locked -p json-browser -- examples/reading-journal.json
+```
+
+In **New book**, enter a title and choose **Add book**. Scroll to the new book, mark it **Finished**, then select **Hide finished books** to filter it out. Close the window and run the second command again. The book reappears with **Finished** still checked because the journal saves its books and resets the filter.
+
+To try images, navigation and same-origin API requests, open the [task manager](examples/task-manager.json) and follow the [local API setup](#local-api-development).
+
+## Explore Fold 27
+
+Fold 27 is a fictional design conference in Vienna. [View all three full-page previews](examples/showcase/index.md) or [copy the JSON and artwork](examples/showcase/README.md#make-a-copy) to build your own version.
+
+**[Conference site](https://2doworx.com/json-browser/conference.json)** · Choose **Program** to jump to the schedule or narrow the window to see the columns stack. [View source](examples/showcase/conference.json)
+
+**[Production dashboard](https://2doworx.com/json-browser/dashboard.json)** · Mark the poster proof **Done** and watch the total and progress bar update. [View source](examples/showcase/dashboard.json)
+
+![Fold 27 dashboard showing task totals, progress and filters above the editable production list](docs/screenshots/dashboard.jpg)
+
+**[Registration form](https://2doworx.com/json-browser/registration.json)** · Choose the €180 pass, pick a workshop and type a fictional name. The badge updates as you type. The demo saves a local draft and makes no booking. [View source](examples/showcase/registration.json)
+
+![Registration form showing the name Ada Ink and the Print workshop on a sample Fold 27 pass](docs/screenshots/registration.jpg)
 
 ## Portable Windows preview
 
 This release contains source only. The [archive guide](docs/preview/README.md) and [build recipe](docs/BUILD_WINDOWS_PREVIEW.md) describe a separate internal Windows trial.
 
-## Build and run
+## Open other documents
 
-From the repository root:
+To build the whole workspace and open the task manager, run these commands from the repository root. Standard Rust installations need no helper. Maintainers with an existing workspace-local GNU toolchain in `.tools/` can enable it in PowerShell with `. .\scripts\use-local-rust.ps1` before building.
 
 ```powershell
 cargo build --locked --workspace
@@ -62,10 +105,10 @@ cargo run --locked -p json-browser -- --watch .\examples\hello.json
 
 If the file is invalid at launch, the window shows the error and waits for a corrected save. Later invalid saves keep the last working page interactive. Each successful reload resets session-only state and restores declared persistent data. Opening another document ends the watch.
 
-Open an HTTPS document by passing its URL:
+Pass an HTTPS URL to open a live document directly.
 
 ```powershell
-cargo run -p json-browser -- https://your-domain.example/app.json
+cargo run --locked -p json-browser -- https://2doworx.com/json-browser/dashboard.json
 ```
 
 Serve UTF-8 JSON with `Content-Type: application/json` (or an `application/*+json` type), without compression. HTTPS loads run in the background with a 10-second request timeout and 2 MiB body limit. A compact browser status area shows document loading/errors; the title and stderr retain diagnostics. Redirects, URL credentials/fragments, invalid certificates and non-public network destinations are rejected. System proxies are not used.
@@ -74,8 +117,6 @@ With no argument, the compiled-in hello demo opens from any working directory. A
 
 | Example | Demonstrates |
 | --- | --- |
-| [hello.json](examples/hello.json) | Counter and selective state updates |
-| [reading-journal.json](examples/reading-journal.json) | Book titles, pages read, notes and finished status saved locally |
 | [dynamic.json](examples/dynamic.json) | Targeted subtree insertion/removal |
 | [scrolling.json](examples/scrolling.json) | Scrolling, clipping and clamping |
 | [inputs.json](examples/inputs.json) | Keyboard focus and shared editable state |

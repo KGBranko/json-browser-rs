@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <g stroke="#FF714D" stroke-width="7">
+    <path d="M24 0v48M0 24h48"/>
+    <path transform="rotate(30 24 24)" d="M24 0v48M0 24h48"/>
+    <path transform="rotate(60 24 24)" d="M24 0v48M0 24h48"/>
+  </g>
+</svg>

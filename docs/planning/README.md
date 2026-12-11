@@ -28,6 +28,8 @@ docs/planning/
   verification/
     os1-public-preview/                   # private report form check
   finished/
+    dx2-hosted-examples/                  # three reusable conference demos
+    dx1-first-application/                # first application tutorial and checks
     b23-middle-click-autoscroll/          # scroll relative to the click point
     b22-viewport-culling/                 # skip offscreen drawing
     b21-removal-previews/                 # review matching rows before removal
@@ -75,6 +77,8 @@ docs/planning/
 | Workstream | Current status | Entry point |
 | --- | --- | --- |
 | OS1 public preview | Published, signed-in reporter check pending | [Release and verification record](verification/os1-public-preview/Release-Plan.md) |
+| DX1 first application | Tutorial and Windows checks finished on 11 December 2026. First-time developer trial deferred. | [Scope and verification](finished/dx1-first-application/README.md) |
+| DX2 showcase examples | Published on 2doworx on 11 December 2026. All three live pages opened in JSON Browser on Windows. | [Scope and checks](finished/dx2-hosted-examples/README.md) |
 | VRT page fidelity | Typography, responsive layout and section navigation checked on Windows. Display 2 checks cover external link handoffs, SVG, row grouping, a slow-connection comparison for visible images and Find in page on VRT and the task manager. Section-link Back and Forward passed at both zoom levels and preserved a field edit on a separate page. VRT and a second page matched their local typography over slow HTTPS at 100% and 200%. Receiving-app verification remains open. | [Gap plan, evidence and manual checks](active/vrt1-page-fidelity/Plan.md) |
 | Named styles | Finished on 6 December 2026 | [Scope and verification](finished/b17-named-styles/Named-Styles.md) |
 | Document alerts | Finished on 6 December 2026 | [Scope and verification](finished/b18-document-alerts/Document-Alerts.md) |

@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "title": "Fold 27 — Registration",
+  "fonts": { "Manrope": "assets/manrope.ttf" },
+  "defaultFontFamily": "Manrope",
+  "state": { "step": "pass", "plus": false, "workshop": "Print", "badge": "" },
+  "persist": ["step", "plus", "workshop", "badge"],
+  "colors": {
+    "paper": "#F5F4EE", "ink": "#16231F", "pine": "#124C40", "lime": "#DAFA78",
+    "muted": "#53645D", "white": "#FFFFFF"
+  },
+  "styles": {
+    "brand": { "fontSize": 24, "fontWeight": 800, "letterSpacing": { "em": -0.06 }, "color": "ink" },
+    "nav": { "fontSize": 14, "fontWeight": 700, "color": "pine" },
+    "kicker": { "fontSize": 11, "fontWeight": 800, "letterSpacing": 1, "color": "pine" },
+    "title": {
+      "fluidFontSize": { "min": 27, "max": 48, "viewportPercent": 4.7 },
+      "fontWeight": 800, "letterSpacing": { "em": -0.055 }, "lineHeight": 1.12, "color": "ink"
+    },
+    "label": { "fontSize": 16, "fontWeight": 800, "letterSpacing": -0.45, "color": "ink" },
+    "note": { "fontSize": 13, "fontWeight": 550, "color": "muted" },
+    "field": { "fontSize": 15, "fontWeight": 600, "color": "ink", "background": "white" },
+    "primary": { "fontSize": 14, "fontWeight": 750, "color": "paper", "background": "pine" },
+    "secondary": { "fontSize": 14, "fontWeight": 750, "color": "pine", "background": "#E1E7DE" }
+  },
+  "layouts": {
+    "row": { "direction": "row", "alignItems": "center", "gap": 12 },
+    "section": { "gap": 10 }
+  },
+  "fragments": {
+    "progress": {
+      "type": "container", "layout": { "gap": 5 },
+      "children": [
+        {
+          "type": "container", "layout": { "padding": 1.5 }, "children": [],
+          "bindings": { "background": ["if", ["eq", { "state": "step" }, { "$prop": "step" }], "#FF714D", "#D1D8CE"] }
+        },
+        {
+          "type": "text", "styleRef": "kicker", "text": { "$prop": "label" },
+          "bindings": { "color": ["if", ["eq", { "state": "step" }, { "$prop": "step" }], "#16231F", "#53645D"] }
+        }
+      ]
+    },
+    "offer": {
+      "type": "container", "layoutRef": "row", "layout": { "padding": 10 }, "style": { "background": "white" },
+      "children": [
+        { "type": "container", "layout": { "gap": 2 }, "children": [
+          { "type": "text", "styleRef": "label", "text": { "$prop": "name" } },
+          { "type": "text", "styleRef": "note", "text": { "$prop": "includes" } }
+        ] },
+        {
+          "type": "button", "styleRef": "primary", "text": { "$prop": "action" },
+          "onClick": { "action": "setmany", "values": { "step": "details", "plus": { "$prop": "plus" } } }
+        }
+      ]
+    }
+  },
+  "root": {
+    "type": "container", "style": { "background": "paper" },
+    "children": [
+      {
+        "type": "container", "layout": { "maxWidth": 1240, "padding": 16, "gap": 16 },
+        "children": [
+          {
+            "type": "container", "layoutRef": "row",
+            "children": [
+              { "type": "container", "layoutRef": "row", "layout": { "keepTogether": true, "gap": 8 }, "children": [
+                { "type": "image", "source": "assets/fold.svg", "width": 32, "height": 32 },
+                { "type": "text", "styleRef": "brand", "text": "Fold 27" }
+              ] },
+              { "type": "container", "children": [] },
+              { "type": "link", "href": "conference.json", "label": "Conference", "layoutRef": "row", "layout": { "keepTogether": true }, "children": [
+                { "type": "text", "styleRef": "nav", "text": "Conference" }
+              ] },
+              { "type": "link", "href": "dashboard.json", "label": "Dashboard", "layoutRef": "row", "layout": { "keepTogether": true }, "children": [
+                { "type": "text", "styleRef": "nav", "text": "Dashboard" }
+              ] }
+            ]
+          },
+          {
+            "type": "container", "layout": { "direction": "grid", "columns": [1.32, 1], "gap": 24, "stackAt": 615 },
+            "children": [
+              {
+                "type": "container", "layoutRef": "section",
+                "children": [
+                  {
+                    "type": "container", "layout": { "direction": "grid", "columns": [1, 1, 1], "gap": 6 },
+                    "bindings": { "visible": ["if", ["eq", { "state": "step" }, "done"], false, true] },
+                    "children": [
+                      { "type": "fragment", "use": "progress", "props": { "step": "pass", "label": "01  PASS" } },
+                      { "type": "fragment", "use": "progress", "props": { "step": "details", "label": "02  DETAILS" } },
+                      { "type": "fragment", "use": "progress", "props": { "step": "review", "label": "03  REVIEW" } }
+                    ]
+                  },
+                  {
+                    "type": "container", "layoutRef": "section",
+                    "bindings": { "visible": ["eq", { "state": "step" }, "pass"] },
+                    "children": [
+                      { "type": "text", "headingLevel": 1, "styleRef": "title", "text": "Choose your pass" },
+                      { "type": "fragment", "use": "offer", "props": {
+                        "name": "Conference", "includes": "Three talks, lunch and the book fair",
+                        "action": "Choose €120", "plus": false
+                      } },
+                      { "type": "fragment", "use": "offer", "props": {
+                        "name": "Conference + workshop", "includes": "All of the above plus Print or Type",
+                        "action": "Choose €180", "plus": true
+                      } }
+                    ]
+                  },
+                  {
+                    "type": "container", "layoutRef": "section",
+                    "bindings": { "visible": ["eq", { "state": "step" }, "details"] },
+                    "children": [
+                      { "type": "text", "headingLevel": 1, "styleRef": "title", "text": "Name your badge" },
+                      {
+                        "type": "container", "layout": { "gap": 5 },
+                        "children": [
+                          { "type": "text", "styleRef": "note", "text": "Use a fictional name, such as Ada Ink." },
+                          { "type": "input", "label": "Fictional badge name", "styleRef": "field", "value": { "state": "badge" } },
+                          {
+                            "type": "text", "styleRef": "note", "style": { "color": "#963A23", "fontWeight": 700 },
+                            "text": "Enter a badge name to continue.",
+                            "bindings": { "visible": ["if", ["nonblank", { "state": "badge" }], false, true] }
+                          }
+                        ]
+                      },
+                      {
+                        "type": "select", "label": "Workshop", "value": { "state": "workshop" }, "styleRef": "field",
+                        "bindings": { "visible": { "state": "plus" } },
+                        "options": [
+                          { "value": "Print", "label": "Print — two-colour poster" },
+                          { "value": "Type", "label": "Type — modular alphabet" }
+                        ]
+                      },
+                      { "type": "container", "layoutRef": "row", "children": [
+                        { "type": "button", "styleRef": "secondary", "text": "Back", "onClick": { "action": "set", "path": "step", "value": "pass" } },
+                        {
+                          "type": "button", "styleRef": "primary", "text": "Review pass",
+                          "bindings": { "enabled": ["nonblank", { "state": "badge" }] },
+                          "onClick": { "action": "set", "path": "step", "value": "review" }
+                        }
+                      ] }
+                    ]
+                  },
+                  {
+                    "type": "container", "layoutRef": "section",
+                    "bindings": { "visible": ["eq", { "state": "step" }, "review"] },
+                    "children": [
+                      { "type": "text", "headingLevel": 1, "styleRef": "title", "text": "Review your pass" },
+                      { "type": "container", "layout": { "gap": 4, "padding": 12 }, "style": { "background": "white" }, "children": [
+                        { "type": "text", "styleRef": "label", "text": { "state": "badge" } },
+                        { "type": "text", "styleRef": "note", "text": ["if", { "state": "plus" }, "Conference + workshop   /   €180", "Conference   /   €120"] },
+                        {
+                          "type": "text", "styleRef": "note", "text": ["concat", { "state": "workshop" }, " workshop   /   15:00–17:00"],
+                          "bindings": { "visible": { "state": "plus" } }
+                        }
+                      ] },
+                      { "type": "text", "styleRef": "note", "text": "This demo won’t reserve a seat or take payment." },
+                      { "type": "container", "layoutRef": "row", "children": [
+                        { "type": "button", "styleRef": "secondary", "text": "Back", "onClick": { "action": "set", "path": "step", "value": "details" } },
+                        { "type": "button", "styleRef": "primary", "text": "Finish demo", "onClick": { "action": "set", "path": "step", "value": "done" } }
+                      ] }
+                    ]
+                  },
+                  {
+                    "type": "container", "layoutRef": "section",
+                    "bindings": { "visible": ["eq", { "state": "step" }, "done"] },
+                    "children": [
+                      { "type": "text", "styleRef": "kicker", "text": "03  /  REGISTRATION" },
+                      { "type": "text", "headingLevel": 1, "styleRef": "title", "text": "Demo complete" },
+                      { "type": "text", "styleRef": "label", "text": "Your sample pass is ready." },
+                      { "type": "text", "styleRef": "note", "text": "No booking was made or payment taken. Start over to clear this pass from your device." },
+                      { "type": "button", "styleRef": "primary", "text": "Start over", "onClick": { "action": "resetpersisted" } }
+                    ]
+                  },
+                  {
+                    "type": "text", "styleRef": "note", "text": "Demo registration   /   Draft saves on this device.",
+                    "bindings": { "visible": ["if", ["eq", { "state": "step" }, "done"], false, true] }
+                  }
+                ]
+              },
+              {
+                "type": "container",
+                "children": [
+                  { "type": "image", "source": "assets/pass-print.svg", "width": 480, "height": 184, "responsive": true },
+                  {
+                    "type": "container", "layout": { "padding": 14, "gap": 4 }, "style": { "background": "lime" },
+                    "children": [
+                      { "type": "text", "styleRef": "kicker", "text": ["if", ["eq", { "state": "step" }, "done"], "FOLD 27    /    DEMO PASS", "FOLD 27    /    PREVIEW"] },
+                      {
+                        "type": "text", "styleRef": "title", "style": { "fluidFontSize": { "min": 21, "max": 34, "viewportPercent": 3.2 } },
+                        "text": ["if", ["nonblank", { "state": "badge" }], { "state": "badge" }, "Design conference"]
+                      },
+                      { "type": "text", "styleRef": "nav", "text": "17 September 2027" },
+                      { "type": "text", "styleRef": "nav", "text": "Halle Nord, Vienna" },
+                      {
+                        "type": "text", "styleRef": "nav",
+                        "text": ["if", { "state": "plus" }, ["concat", "Conference + ", { "state": "workshop" }, "   /   €180"], "Conference   /   €120"],
+                        "bindings": { "visible": ["if", ["eq", { "state": "step" }, "pass"], false, true] }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

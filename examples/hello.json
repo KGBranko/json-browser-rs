@@ -8,10 +8,10 @@
     "layout": { "direction": "column", "gap": 14, "padding": 24 },
     "children": [
       { "id": "heading", "type": "text", "text": "Hello World", "style": { "fontSize": 30, "color": "#202020" } },
-      { "id": "intro", "type": "text", "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do" },
+      { "id": "intro", "type": "text", "text": "Choose Increase count to add one to the number below." },
       { "id": "counter-label", "type": "text", "text": ["concat", "Count: ", { "state": "count" }] },
       { "id": "increment-button", "type": "button", "text": "Increase count", "onClick": { "action": "add", "path": "count", "value": 1 } },
-      { "id": "static-label", "type": "text", "text": "I do not depend on count." }
+      { "id": "static-label", "type": "text", "text": "Reload the page to reset the count." }
     ]
   }
 }
