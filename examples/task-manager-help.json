@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "title": "JSON Browser — Task manager help",
+  "root": {
+    "type": "container",
+    "layout": { "padding": 24, "gap": 18 },
+    "children": [
+      { "type": "text", "text": "Using the task manager", "style": { "fontSize": 30 } },
+      { "type": "text", "text": "Enter a draft title and choose Add task. Select a task in the sidebar to see its preview. Edit titles and notes, use Completed to mark tasks complete, choose a priority, or remove them." },
+      { "type": "text", "text": "Show notes reveals multiline note fields. Enter adds a line; Up/Down and Home/End move the caret, Shift extends selection, and Tab moves to the next control. Hide completed tasks filters the list. Clear Completed to edit a completed task again. Priority uses arrow keys, or Enter/Space to open its choices and Escape to cancel." },
+      { "type": "text", "text": "Tasks save locally automatically and return when you reopen this page. Reset local data restores the authored tasks. Drafts, selection and filters start from their defaults. Over HTTPS or in explicit local development mode, Load tasks retrieves the server snapshot and Save tasks sends the current list. The reference server keeps saved tasks only until its process exits." },
+      { "type": "button", "text": "Back to tasks", "onClick": { "action": "navigate", "path": "task-manager.json" } }
+    ]
+  }
+}

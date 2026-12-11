@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "title": "Reading journal",
+  "styles": {
+    "fieldLabel": { "fontSize": 16 }
+  },
+  "persist": ["books"],
+  "collections": {
+    "books": { "key": "id", "fields": { "title": "", "notes": "", "finished": false, "pagesRead": 0 }, "restoreDefaults": ["pagesRead"] }
+  },
+  "state": {
+    "draft": "",
+    "hideFinished": false,
+    "books": [{ "id": "starter", "title": "The Rust Book", "notes": "Keep a short reading note here.", "finished": false, "pagesRead": 0 }]
+  },
+  "root": {
+    "id": "journal",
+    "type": "container",
+    "layout": { "padding": 24, "gap": 12 },
+    "children": [
+      { "type": "text", "text": "Reading journal", "style": { "fontSize": 30 } },
+      { "id": "progress", "type": "text", "text": ["concat", "Finished: ", ["count", "books", "finished"], " / ", ["count", "books"]] },
+      { "type": "text", "text": "New book", "styleRef": "fieldLabel" },
+      { "id": "draft", "type": "input", "label": "New book", "value": { "state": "draft" } },
+      {
+        "id": "add-book",
+        "type": "button",
+        "text": "Add book",
+        "bindings": { "enabled": ["if", ["eq", { "state": "draft" }, ""], false, true] },
+        "onClick": { "action": "insert", "collection": "books", "value": { "title": { "state": "draft" } } }
+      },
+      { "id": "filter", "type": "checkbox", "label": "Hide finished books", "value": { "state": "hideFinished" } },
+      {
+        "id": "empty",
+        "type": "text",
+        "text": "No books match this filter.",
+        "bindings": { "visible": ["if", { "state": "hideFinished" }, ["eq", ["count", "books"], ["count", "books", "finished"]], ["eq", ["count", "books"], 0]] }
+      },
+      {
+        "id": "books",
+        "type": "repeat",
+        "collection": "books",
+        "layout": { "gap": 12 },
+        "template": {
+          "id": "book",
+          "type": "container",
+          "layout": { "padding": 12, "gap": 8 },
+          "style": { "background": "#EDF1F8" },
+          "bindings": { "visible": ["if", { "state": "hideFinished" }, ["if", { "item": "finished" }, false, true], true] },
+          "children": [
+            { "type": "text", "text": "Book title", "styleRef": "fieldLabel" },
+            { "id": "book-title", "type": "input", "label": "Book title", "value": { "item": "title" } },
+            { "type": "text", "text": "Pages read (whole number)", "styleRef": "fieldLabel" },
+            { "id": "pages-read", "type": "number", "label": "Pages read", "value": { "item": "pagesRead" } },
+            { "id": "finished", "type": "checkbox", "label": "Finished", "value": { "item": "finished" } },
+            { "type": "text", "text": "Reading notes", "styleRef": "fieldLabel" },
+            { "id": "notes", "type": "textarea", "label": "Reading notes", "value": { "item": "notes" } },
+            { "id": "remove", "type": "button", "text": "Remove book", "onClick": { "action": "removeitem" } }
+          ]
+        }
+      },
+      { "type": "text", "text": "Books, pages read, notes and finished flags save locally. The filter and new-book draft are session-only. Adding keeps the draft text so you can edit it for the next book." },
+      {
+        "id": "reset", "type": "button", "text": "Reset saved journal",
+        "onClick": {
+          "action": "confirm",
+          "message": "Reset your saved journal? This replaces your books and notes with the starter book.",
+          "then": { "action": "resetpersisted" }
+        }
+      }
+    ]
+  }
+}

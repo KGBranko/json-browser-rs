@@ -1,0 +1,141 @@
+name: Contributor checks
+
+on:
+  # Hosted execution deferred by maintainer decision on 2026-10-20.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: '0'
+  CARGO_PROFILE_DEV_DEBUG: '0'
+  CARGO_PROFILE_TEST_DEBUG: '0'
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  windows-default:
+    name: Windows default browser
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install recorded Rust toolchain
+        run: |
+          rustup toolchain install 1.99.0 --profile minimal --component rustfmt --component clippy
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          rustc -Vv
+          cargo -V
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --locked --workspace
+      - run: cargo build --locked --workspace
+
+  windows-extensions:
+    name: Windows optional browser and excluded hosts
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install recorded Rust toolchain
+        run: |
+          rustup toolchain install 1.99.0 --profile minimal --component rustfmt --component clippy
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          rustc -Vv
+          cargo -V
+      - run: cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+      - run: cargo test --locked --workspace --all-features
+      - run: cargo build --locked --workspace --all-features
+      - name: Check individual browser feature configurations
+        run: |
+          foreach ($feature in @('ex1', 'ex2', 'ex4')) {
+            cargo check --locked -p json-browser --all-targets --features $feature
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+      - name: Check each excluded host workspace
+        run: |
+          foreach ($package in @('ex1/host', 'ex2/host', 'ex3/host', 'ex4/host', 'local-package')) {
+            $manifest = "experiments/$package/Cargo.toml"
+            Write-Output "Checking $manifest"
+            cargo fmt --manifest-path $manifest --all -- --check
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            cargo clippy --locked --manifest-path $manifest --target-dir target --all-targets -- -D warnings
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            cargo test --locked --manifest-path $manifest --target-dir target
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            cargo build --locked --manifest-path $manifest --target-dir target
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+      - name: Check dependency notice inventory
+        run: python scripts/update-dependency-notices.py --check
+
+  windows-guests:
+    name: Windows Rust guest builds and native unit tests
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install recorded Rust toolchain and guest target
+        run: |
+          rustup toolchain install 1.99.0 --profile minimal --component rustfmt --component clippy --target wasm32-unknown-unknown
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          rustc -Vv
+          cargo -V
+      - name: Check each Rust guest workspace
+        run: |
+          foreach ($package in @('ex1/guest', 'ex2/guest', 'ex3/consumer', 'ex3/provider', 'ex4/guest')) {
+            $manifest = "experiments/$package/Cargo.toml"
+            Write-Output "Checking $manifest"
+            cargo fmt --manifest-path $manifest --all -- --check
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            cargo test --locked --manifest-path $manifest --target-dir target/ci-guests
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            $variants = @('')
+            if ($package -eq 'ex3/consumer') { $variants += 'double-call' }
+            else { $variants += 'variant-b' }
+            if ($package -eq 'ex1/guest') {
+              $variants += @('fixture-trap', 'fixture-loop', 'fixture-memory', 'fixture-oversized', 'fixture-recursion')
+            }
+            foreach ($variant in $variants) {
+              $featureArgs = @()
+              if ($variant) { $featureArgs = @('--features', $variant) }
+              cargo clippy --locked --manifest-path $manifest --target wasm32-unknown-unknown --target-dir target/ci-guests @featureArgs -- -D warnings
+              if ($LASTEXITCODE) { exit $LASTEXITCODE }
+              cargo build --locked --manifest-path $manifest --target wasm32-unknown-unknown --target-dir target/ci-guests --release @featureArgs
+              if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            }
+          }
+
+  linux-core:
+    name: Linux protocol and engine
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install recorded Rust toolchain
+        run: |
+          rustup toolchain install 1.99.0 --profile minimal --component clippy
+          rustc -Vv
+          cargo -V
+      - run: cargo clippy --locked -p json-browser-protocol -p json-browser-engine --all-targets -- -D warnings
+      - run: cargo test --locked -p json-browser-protocol -p json-browser-engine
+      - run: cargo build --locked -p json-browser-protocol -p json-browser-engine

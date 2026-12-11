@@ -1,0 +1,29 @@
+[package]
+name = "component-pilot-guest"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wit-bindgen = { version = "=0.63.0", default-features = false, features = ["macros", "realloc", "std"] }
+serde_json = "1"
+
+[features]
+default = []
+variant-b = []
+progress = []
+progress100 = ["progress"]
+faults = []
+
+[profile.release]
+opt-level = "s"
+panic = "abort"
+
+[lints.rust]
+unsafe_code = "deny"

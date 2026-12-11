@@ -1,0 +1,7 @@
+Copyright 2021 The AccessKit Authors. All rights reserved.
+Derived from Chromium's accessibility abstraction.
+Copyright 2018 The Chromium Authors. All rights reserved.
+
+Retained from the published accesskit 0.25.1 src/lib.rs header.
+Source revision: ce8164ba92995cfa86005b6259115e08c8244253
+https://github.com/AccessKit/accesskit/blob/ce8164ba92995cfa86005b6259115e08c8244253/accesskit/src/lib.rs

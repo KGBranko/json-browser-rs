@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "title": "JSON Browser — Task manager with calculation",
+  "collections": {
+    "tasks": {"key": "id", "fields": {"title": "", "notes": "", "done": false}}
+  },
+  "state": {"summary": "Not calculated yet.", "selected": "plan", "showNotes": false, "hideCompleted": false, "draft": "", "tasks": [{"id": "plan", "title": "Review the project plan", "notes": "Check scope, dependencies and acceptance criteria.", "done": false}, {"id": "release", "title": "Write the release notes", "notes": "Summarize changes and verification for the release.", "done": false}]},
+  "root": {
+    "type": "container",
+    "children": [
+      {"type": "text", "text": "My tasks", "style": {"fontSize": 30}},
+      {"type": "text", "text": ["concat", "Completed: ", ["count", "tasks", "done"], " / ", ["count", "tasks"]], "id": "progress"},
+      {
+        "type": "container",
+        "id": "calculation",
+        "children": [
+          {"type": "text", "text": "Last calculated summary", "style": {"fontSize": 22}},
+          {"type": "text", "text": "From the last successful calculation, using all tasks. After adding, completing or removing tasks, click Calculate summary to refresh."},
+          {"type": "text", "text": {"state": "summary"}, "id": "summary"},
+          {"type": "button", "text": "Calculate summary", "id": "calculate", "onClick": {"action": "ex1calculate", "module": "task-summary", "inputs": [["count", "tasks"], ["count", "tasks", "done"]], "output": "summary"}}
+        ],
+        "layout": {"gap": 12, "padding": 16},
+        "style": {"background": "#E9EEF9"}
+      },
+      {"type": "button", "text": ["if", {"state": "hideCompleted"}, "Show completed tasks", "Hide completed tasks"], "onClick": {"action": "toggle", "path": "hideCompleted"}, "id": "filter-completed"},
+      {
+        "type": "container",
+        "children": [
+          {
+            "type": "container",
+            "children": [
+              {"type": "text", "text": "Task overview", "style": {"fontSize": 22}},
+              {
+                "id": "task-menu",
+                "type": "repeat",
+                "collection": "tasks",
+                "template": {
+                  "type": "button",
+                  "text": ["concat", {"item": "title"}, ["if", ["eq", {"state": "selected"}, {"item": "id"}], " · selected", ""]],
+                  "onClick": {"action": "set", "path": "selected", "value": {"item": "id"}},
+                  "id": "select",
+                  "bindings": {"background": ["if", ["eq", {"state": "selected"}, {"item": "id"}], "#2F5ED2", "#5F6C88"]}
+                },
+                "layout": {"gap": 12}
+              },
+              {"type": "text", "text": "Selected task", "style": {"fontSize": 18}},
+              {
+                "type": "text",
+                "text": "Select a task.",
+                "id": "no-selection",
+                "bindings": {"visible": ["if", ["has", "tasks", {"state": "selected"}], false, true]}
+              },
+              {
+                "id": "task-preview",
+                "type": "repeat",
+                "collection": "tasks",
+                "template": {
+                  "type": "container",
+                  "children": [
+                    {"type": "text", "text": ["if", ["eq", {"state": "selected"}, {"item": "id"}], {"item": "title"}, ""], "id": "selected-title"},
+                    {"type": "text", "text": ["if", ["eq", {"state": "selected"}, {"item": "id"}], ["if", {"item": "done"}, "Completed", "In progress"], ""], "id": "selected-status"},
+                    {
+                      "type": "container",
+                      "children": [
+                        {"type": "text", "text": "Selected task notes"},
+                        {"type": "text", "text": ["if", {"state": "showNotes"}, ["if", ["eq", {"state": "selected"}, {"item": "id"}], {"item": "notes"}, ""], ""], "id": "selected-notes"}
+                      ],
+                      "id": "notes-section",
+                      "layout": {"gap": 8},
+                      "bindings": {"visible": {"state": "showNotes"}}
+                    },
+                    {
+                      "type": "button",
+                      "text": "Copy selected title",
+                      "onClick": {"action": "set", "path": "draft", "value": {"item": "title"}},
+                      "id": "copy-selected"
+                    }
+                  ],
+                  "id": "preview",
+                  "layout": {"gap": 12},
+                  "bindings": {"visible": ["eq", {"state": "selected"}, {"item": "id"}]}
+                },
+                "layout": {"gap": 12}
+              },
+              {"type": "button", "text": ["if", {"state": "showNotes"}, "Hide notes", "Show notes"], "onClick": {"action": "toggle", "path": "showNotes"}, "id": "toggle-notes"},
+              {"type": "text", "text": "Draft title"},
+              {"id": "draft", "type": "input", "value": {"state": "draft"}},
+              {
+                "type": "button",
+                "text": "Add task",
+                "onClick": {"action": "insert", "collection": "tasks", "value": {"title": {"state": "draft"}}},
+                "id": "add-task",
+                "bindings": {"enabled": ["if", ["eq", {"state": "draft"}, ""], false, true]}
+              },
+              {"type": "button", "text": "Clear draft", "onClick": {"action": "set", "path": "draft", "value": ""}, "id": "clear-draft"},
+              {"id": "open-help", "type": "button", "text": "Task manager help", "onClick": {"action": "navigate", "path": "task-manager-help.json"}}
+            ],
+            "id": "sidebar",
+            "layout": {"gap": 12, "padding": 16},
+            "style": {"background": "#E9EEF9"}
+          },
+          {
+            "type": "container",
+            "children": [
+              {"type": "text", "text": "Edit your tasks", "style": {"fontSize": 22}},
+              {
+                "type": "text",
+                "text": ["if", {"state": "hideCompleted"}, "No incomplete tasks.", "No tasks yet."],
+                "id": "empty-tasks",
+                "bindings": {"visible": ["if", {"state": "hideCompleted"}, ["eq", ["count", "tasks"], ["count", "tasks", "done"]], ["eq", ["count", "tasks"], 0]]}
+              },
+              {
+                "id": "task-cards",
+                "type": "repeat",
+                "collection": "tasks",
+                "template": {
+                  "type": "container",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": {"item": "title"},
+                      "id": "task-label",
+                      "style": {"fontSize": 18},
+                      "bindings": {"color": ["if", {"item": "done"}, "#256B35", "#202020"]}
+                    },
+                    {
+                      "id": "title",
+                      "type": "input",
+                      "value": {"item": "title"},
+                      "bindings": {"enabled": ["if", {"item": "done"}, false, true]}
+                    },
+                    {"type": "button", "text": ["if", {"item": "done"}, "Reopen task", "Mark complete"], "onClick": {"action": "toggleitem", "path": "done"}, "id": "complete"},
+                    {
+                      "type": "button",
+                      "text": "Use draft title",
+                      "onClick": {"action": "setitem", "path": "title", "value": {"state": "draft"}},
+                      "id": "apply",
+                      "bindings": {"enabled": ["if", {"item": "done"}, false, true]}
+                    },
+                    {
+                      "type": "container",
+                      "children": [
+                        {"type": "text", "text": "Notes"},
+                        {
+                          "id": "notes",
+                          "type": "input",
+                          "value": {"item": "notes"},
+                          "bindings": {"enabled": ["if", {"item": "done"}, false, true]}
+                        }
+                      ],
+                      "id": "notes-section",
+                      "layout": {"gap": 12},
+                      "bindings": {"visible": {"state": "showNotes"}}
+                    },
+                    {"type": "button", "text": "Remove task", "onClick": {"action": "removeitem"}, "id": "remove"}
+                  ],
+                  "id": "card",
+                  "layout": {"gap": 12, "padding": 16},
+                  "bindings": {"visible": ["if", {"state": "hideCompleted"}, ["if", {"item": "done"}, false, true], true], "background": ["if", {"item": "done"}, "#E8F4EA", "#F0F2F7"]}
+                },
+                "layout": {"gap": 18}
+              }
+            ],
+            "id": "tasks",
+            "layout": {"gap": 18}
+          }
+        ],
+        "layout": {"direction": "row", "gap": 18}
+      },
+      {"type": "text", "text": "Changes are kept for this session.", "id": "footer"}
+    ],
+    "id": "app",
+    "layout": {"gap": 18, "padding": 24}
+  }
+}

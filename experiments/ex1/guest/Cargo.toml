@@ -1,0 +1,31 @@
+[package]
+name = "ex1-summary-guest"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT OR Apache-2.0"
+
+# Independently compiled experiment; intentionally outside the browser workspace.
+[workspace]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wit-bindgen = { version = "=0.63.0", default-features = false, features = ["macros", "realloc", "std"] }
+
+[features]
+default = []
+variant-b = []
+fixture-trap = []
+fixture-loop = []
+fixture-memory = []
+fixture-oversized = []
+fixture-recursion = []
+
+[profile.release]
+opt-level = "s"
+panic = "abort"
+
+[lints.rust]
+unsafe_code = "deny"

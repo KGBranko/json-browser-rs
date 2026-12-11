@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "title": "Document links",
+  "root": {
+    "type": "container",
+    "layout": { "padding": 20, "gap": 8 },
+    "children": [
+      { "type": "link", "text": "Text inputs", "href": "inputs.json" },
+      { "type": "link", "text": "Scrolling example", "href": "scrolling.json" }
+    ]
+  }
+}

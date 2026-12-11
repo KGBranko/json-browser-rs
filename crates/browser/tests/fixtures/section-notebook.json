@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "title": "Field notebook",
+  "state": { "observation": "" },
+  "root": {
+    "type": "container",
+    "layout": { "padding": 24, "gap": 18 },
+    "children": [
+      { "type": "text", "headingLevel": 1, "text": "Field notebook" },
+      { "type": "text", "text": "Observation" },
+      { "type": "input", "id": "observation", "label": "Observation", "value": { "state": "observation" } },
+      { "type": "link", "id": "review", "text": "Review this observation", "target": "summary" },
+      { "type": "disclosure", "id": "field-notes", "summary": "Field notes", "children": [
+        { "type": "textarea", "id": "notes", "label": "Field notes", "value": { "state": "observation" } }
+      ] },
+      { "type": "text", "id": "summary", "headingLevel": 2, "text": "Observation summary" },
+      { "type": "text", "id": "result", "text": { "state": "observation" } }
+    ]
+  }
+}

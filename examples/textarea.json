@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "title": "JSON Browser — Multiline editing",
+  "state": {"notes": "First line\nSecond line", "title": "Single-line title", "enabled": true, "visible": true},
+  "root": {
+    "type": "container",
+    "layout": {"padding": 24, "gap": 12},
+    "children": [
+      {"type": "text", "text": "Multiline notes", "style": {"fontSize": 28}},
+      {"type": "text", "text": "Enter adds a line. Up/Down and Home/End move within lines; Ctrl+Home/End moves to the start/end. Shift extends selection. Tab moves focus."},
+      {"type": "textarea", "label": "Notes", "id": "notes", "value": {"state": "notes"}, "bindings": {"enabled": {"state": "enabled"}, "visible": {"state": "visible"}}},
+      {"type": "text", "id": "mirror", "text": {"state": "notes"}},
+      {"type": "text", "text": "Single-line title"},
+      {"type": "input", "label": "Title", "id": "title", "value": {"state": "title"}},
+      {"type": "button", "id": "enable", "text": "Toggle notes enabled", "onClick": {"action": "toggle", "path": "enabled"}},
+      {"type": "button", "id": "show", "text": "Toggle notes visible", "onClick": {"action": "toggle", "path": "visible"}}
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "title": "Reading shelf",
+  "fragments": {
+    "bookCard": {
+      "type": "link",
+      "external": {"$prop": "catalogue"},
+      "label": {"$prop": "title"},
+      "layout": {"gap": 4, "padding": 10},
+      "children": [
+        {"type": "text", "text": {"$prop": "title"}, "headingLevel": 3, "id": {"$prop": "id"}},
+        {"$children": true}
+      ]
+    }
+  },
+  "root": {
+    "type": "container",
+    "children": [
+      {
+        "type": "fragment", "use": "bookCard",
+        "props": {"title": "The Waves", "id": "waves", "catalogue": "https://openlibrary.org/search?q=The+Waves+Virginia+Woolf"},
+        "children": [{"type": "text", "text": "Virginia Woolf"}]
+      },
+      {
+        "type": "fragment", "use": "bookCard",
+        "props": {"title": "Kindred", "id": "kindred", "catalogue": "https://openlibrary.org/search?q=Kindred+Octavia+Butler"},
+        "children": [{"type": "text", "text": "Octavia Butler"}]
+      }
+    ]
+  }
+}

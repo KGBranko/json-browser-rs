@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "title": "JSON Browser — Keyboard and text inputs",
+  "state": { "name": "Ada", "count": 0, "note": "" },
+  "root": {
+    "id": "app", "type": "container", "layout": { "padding": 24, "gap": 14 },
+    "children": [
+      { "type": "text", "text": "Keyboard and editable inputs", "style": { "fontSize": 28 } },
+      { "type": "text", "text": "Tab and Shift+Tab move through controls. Enter or Space activates a focused button on release. Click a field to place the caret; use arrows, Home/End, Backspace/Delete, Shift selection and Ctrl+A." },
+      { "type": "text", "text": "Name" },
+      { "id": "name", "type": "input", "value": { "state": "name" } },
+      { "id": "greeting", "type": "text", "text": ["concat", "Hello, ", { "state": "name" }, "!"] },
+      { "id": "increment", "type": "button", "text": "Increase count", "onClick": { "action": "add", "path": "count", "value": 1 } },
+      { "id": "counter", "type": "text", "text": ["concat", "Count: ", { "state": "count" }] },
+      { "type": "text", "text": "This second field shares the same name state. Editing either updates both fields and the greeting; the counter binding remains untouched." },
+      { "id": "mirror", "type": "input", "value": { "state": "name" } },
+      { "id": "optional", "type": "container", "layout": { "gap": 14 }, "children": [
+        { "type": "text", "text": "Optional note" },
+        { "id": "note", "type": "input", "value": { "state": "note" } },
+        { "id": "remove", "type": "button", "text": "Remove note section", "onClick": { "action": "remove", "target": "optional" } }
+      ] },
+      { "id": "static", "type": "text", "text": "Focus, selections and caret movement do not change document state or reevaluate bindings." }
+    ]
+  }
+}

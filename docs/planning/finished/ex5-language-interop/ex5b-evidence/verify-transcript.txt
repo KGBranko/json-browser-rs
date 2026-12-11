@@ -1,0 +1,100 @@
+hostBefore=688270E0EE1F65F28EE68C51904699A65EF35BF765B36397084C184BD019E9AE
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm" "0" "0"
+result="Author A: complete=0%; remaining=0."
+component_bytes=52400 compile_ms=181.185 first_fresh_store_ms=0.220 fuel_used=1041 calls=1
+exit=0
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm" "2" "1"
+result="Author A: complete=50%; remaining=1."
+component_bytes=52400 compile_ms=180.101 first_fresh_store_ms=0.216 fuel_used=1104 calls=1
+exit=0
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm" "3" "1"
+result="Author A: complete=33%; remaining=2."
+component_bytes=52400 compile_ms=183.623 first_fresh_store_ms=0.227 fuel_used=1104 calls=1
+exit=0
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm" "4294967295" "0"
+result="Author A: complete=0%; remaining=4294967295."
+component_bytes=52400 compile_ms=182.211 first_fresh_store_ms=0.229 fuel_used=1470 calls=1
+exit=0
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm" "4294967295" "4294967294"
+result="Author A: complete=99%; remaining=1."
+component_bytes=52400 compile_ms=181.753 first_fresh_store_ms=0.239 fuel_used=1104 calls=1
+exit=0
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm" "4294967295" "4294967295"
+result="Author A: complete=100%; remaining=0."
+component_bytes=52400 compile_ms=185.553 first_fresh_store_ms=0.242 fuel_used=1158 calls=1
+exit=0
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm" "1" "2"
+EX1 error: guest rejected input: CalculationError { code: 0, name: "invalid-counts", message: "" }
+exit=1
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm" "0" "1"
+EX1 error: guest rejected input: CalculationError { code: 0, name: "invalid-counts", message: "" }
+exit=1
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm" "2" "1" "100"
+result="Author A: complete=50%; remaining=1."
+component_bytes=52400 compile_ms=181.244 first_fresh_store_ms=0.218 fuel_used=1104 calls=100
+repeated_fresh_store_mean_ms=0.067
+exit=0
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5b-author\\output\\b.wasm" "0" "0"
+result="Author B: complete=0%; remaining=0."
+component_bytes=52400 compile_ms=178.935 first_fresh_store_ms=0.216 fuel_used=1041 calls=1
+exit=0
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5b-author\\output\\b.wasm" "2" "1"
+result="Author B: complete=50%; remaining=1."
+component_bytes=52400 compile_ms=182.927 first_fresh_store_ms=0.238 fuel_used=1104 calls=1
+exit=0
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5b-author\\output\\b.wasm" "3" "1"
+result="Author B: complete=33%; remaining=2."
+component_bytes=52400 compile_ms=183.732 first_fresh_store_ms=0.232 fuel_used=1104 calls=1
+exit=0
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5b-author\\output\\b.wasm" "4294967295" "0"
+result="Author B: complete=0%; remaining=4294967295."
+component_bytes=52400 compile_ms=183.152 first_fresh_store_ms=0.227 fuel_used=1470 calls=1
+exit=0
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5b-author\\output\\b.wasm" "4294967295" "4294967294"
+result="Author B: complete=99%; remaining=1."
+component_bytes=52400 compile_ms=180.075 first_fresh_store_ms=0.236 fuel_used=1104 calls=1
+exit=0
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5b-author\\output\\b.wasm" "4294967295" "4294967295"
+result="Author B: complete=100%; remaining=0."
+component_bytes=52400 compile_ms=180.106 first_fresh_store_ms=0.235 fuel_used=1158 calls=1
+exit=0
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5b-author\\output\\b.wasm" "1" "2"
+EX1 error: guest rejected input: CalculationError { code: 0, name: "invalid-counts", message: "" }
+exit=1
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5b-author\\output\\b.wasm" "0" "1"
+EX1 error: guest rejected input: CalculationError { code: 0, name: "invalid-counts", message: "" }
+exit=1
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5b-author\\output\\b.wasm" "2" "1" "100"
+result="Author B: complete=50%; remaining=1."
+component_bytes=52400 compile_ms=181.797 first_fresh_store_ms=0.234 fuel_used=1104 calls=100
+repeated_fresh_store_mean_ms=0.068
+exit=0
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5-components\\fixture-trap.wasm" "2" "1"
+EX1 error: wasm trap: wasm `unreachable` instruction executed: error while executing at wasm backtrace:: guest call or canonical post-return failed
+exit=1
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm" "2" "1"
+result="Author A: complete=50%; remaining=1."
+component_bytes=52400 compile_ms=181.687 first_fresh_store_ms=0.240 fuel_used=1104 calls=1
+exit=0
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5-components\\fixture-loop.wasm" "2" "1"
+EX1 error: wasm trap: all fuel consumed by WebAssembly: error while executing at wasm backtrace:: guest call or canonical post-return failed
+exit=1
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm" "2" "1"
+result="Author A: complete=50%; remaining=1."
+component_bytes=52400 compile_ms=181.589 first_fresh_store_ms=0.241 fuel_used=1104 calls=1
+exit=0
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5-components\\fixture-memory.wasm" "2" "1"
+EX1 error: forcing trap when growing memory to 33685504 bytes: error while executing at wasm backtrace:: guest call or canonical post-return failed
+exit=1
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm" "2" "1"
+result="Author A: complete=50%; remaining=1."
+component_bytes=52400 compile_ms=182.844 first_fresh_store_ms=0.248 fuel_used=1104 calls=1
+exit=0
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5-components\\fixture-oversized.wasm" "2" "1"
+EX1 error: guest output exceeds 1024-byte limit
+exit=1
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" "run" "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm" "2" "1"
+result="Author A: complete=50%; remaining=1."
+component_bytes=52400 compile_ms=187.239 first_fresh_store_ms=0.243 fuel_used=1104 calls=1
+exit=0
+hostAfter=688270E0EE1F65F28EE68C51904699A65EF35BF765B36397084C184BD019E9AE

@@ -1,0 +1,52 @@
+[package]
+name = "json-browser"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[features]
+component-pilot = ["dep:json-browser-component-pilot-host"]
+ex1 = ["dep:json-browser-ex1-host", "dep:ring", "dep:json-browser-local-package"]
+ex2 = ["dep:json-browser-ex2-host", "dep:ring", "dep:json-browser-local-package"]
+ex4 = ["ex2", "dep:json-browser-ex4-host"]
+
+[dependencies]
+json-browser-component-pilot-host = { path = "../../experiments/component-pilot/host", optional = true }
+json-browser-protocol = { path = "../protocol" }
+json-browser-engine = { path = "../engine" }
+json-browser-ex1-host = { path = "../../experiments/ex1/host", optional = true }
+json-browser-ex2-host = { path = "../../experiments/ex2/host", optional = true }
+json-browser-ex4-host = { path = "../../experiments/ex4/host", optional = true }
+json-browser-local-package = { path = "../../experiments/local-package", optional = true }
+ring = { version = "=0.17.14", optional = true }
+parley = "0.12"
+read-fonts = { version = "0.41", default-features = false }
+taffy = "0.11"
+vello_cpu = "0.3"
+winit = "0.30"
+softbuffer = "0.4"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+tokio = { version = "1", features = ["rt", "sync", "time"] }
+url = "2"
+serde_json.workspace = true
+serde.workspace = true
+sha2 = "0.10"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+arboard = { version = "3.7", default-features = false }
+accesskit_winit = "0.34.1"
+accesskit = "0.25.1"
+rfd = "=0.17.2"
+dunce = "1"
+open = { version = "5.4.5", features = ["shellexecute-on-windows"] }
+usvg = { version = "0.50.0", default-features = false }
+
+[dev-dependencies]
+accesskit_consumer = "0.39.1"
+base64 = "0.22"
+wat = "=1.262.0"
+rcgen = { version = "0.14", default-features = false, features = ["ring"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+
+[lints]
+workspace = true

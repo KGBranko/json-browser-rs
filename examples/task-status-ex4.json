@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "title": "JSON Browser — EX4 custom drawing",
+  "state": {"taskLabel":"Review the component contract","taskDone":false,"showComponent":true,"count":0},
+  "root": {"type":"container","layout":{"gap":12,"padding":20},"children":[
+    {"type":"text","text":"Independent custom-drawn task control","style":{"fontSize":24}},
+    {"type":"text","text":"Activate the custom control to complete or reopen the task. An empty task label disables it. The guest supplies bounded geometry; the browser owns clipping, input, focus and accessibility."},
+    {"type":"input","id":"task-label","label":"Task label","value":{"state":"taskLabel"}},
+    {"type":"container","layout":{"direction":"row","gap":10},"children":[
+      {"type":"checkbox","id":"host-done","label":"Host completion","value":{"state":"taskDone"}},
+      {"type":"checkbox","id":"show-component","label":"Show component","value":{"state":"showComponent"}}
+    ]},
+    {"type":"container","id":"component-slot","bindings":{"visible":{"state":"showComponent"}},"layout":{"gap":8,"padding":12},"style":{"background":"#e6eef9"},"children":[]},
+    {"type":"container","layout":{"direction":"row","gap":10},"children":[
+      {"type":"button","id":"remove-component","text":"Remove component","onClick":{"action":"remove","target":"ex2/status"}},
+      {"type":"button","id":"help","text":"Open help","onClick":{"action":"navigate","path":"task-status-ex4-help.json"}},
+      {"type":"button","id":"missing","text":"Try missing document","onClick":{"action":"navigate","path":"ex2-file-does-not-exist.json"}}
+    ]},
+    {"type":"text","text":"Unrelated host content stays independent of the component. Scroll and resize to check native hit targeting and keyboard focus."},
+    {"type":"button","id":"increment","text":"Increment host counter","onClick":{"action":"add","path":"count","value":1}},
+    {"type":"text","id":"counter","text":["concat","Host counter: ",{"state":"count"}]},
+    {"type":"text","text":"Removing the component releases its native controls and drawing. Reload mounts a fresh instance; package mode rereads the authorized manifest and bytes, while raw-component mode retains its session snapshot. Navigating away revokes the launch grant; Back does not reauthorize it."},
+    {"type":"text","text":"End of the host application. Native button focus should reveal offscreen controls after scrolling or narrowing the window."}
+  ]}
+}

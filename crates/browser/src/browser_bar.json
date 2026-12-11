@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "title": "Browser controls",
+  "collections": { "tabs": { "key": "id", "fields": { "label": "", "active": false } }, "recentEntries": { "key": "id", "fields": { "label": "" } } },
+  "state": { "findOpen": false, "findQuery": "", "findCount": "", "lastAction": "Last action · None yet", "inspectPicking": false, "inspectElement": false, "inspectOpen": false, "inspectWarning": "", "inspectHasWarning": false, "inspectMoreWarnings": false, "inspectJson": "", "inspectPaged": false, "inspectPage": "", "inspectPrevious": false, "inspectNext": false, "recentEntries": [], "recentOpen": false, "recentMessage": "", "tabs": [], "tabStrip": false, "canRestore": false, "hasRestoreNotice": false, "restoreNotice": "", "address": "", "command": "", "canBack": false, "canForward": false, "hasFeedback": false, "feedbackError": false, "feedbackTitle": "", "feedbackSource": "", "feedbackDetail": "", "development": false, "developmentStatus": "", "pilotVisible": false, "pilotStatus": "", "bookmarksOpen": false, "bookmarkSelected": false, "bookmarkPrevious": false, "bookmarkNext": false, "bookmarkName": "", "bookmarkStatus": "" },
+  "root": {
+    "type": "container",
+    "layout": { "gap": 6, "padding": 8 },
+    "style": { "background": "#E8ECF4" },
+    "children": [
+      { "id": "navigation", "type": "container", "layout": { "direction": "row", "gap": 6 }, "children": [
+      { "id": "open", "type": "button", "text": "Open", "style": { "fontSize": 14 }, "onClick": { "action": "set", "path": "command", "value": "open" } },
+      { "id": "back", "type": "button", "text": "Back", "style": { "fontSize": 14 }, "bindings": { "enabled": { "state": "canBack" } }, "onClick": { "action": "set", "path": "command", "value": "back" } },
+      { "id": "forward", "type": "button", "text": "Forward", "style": { "fontSize": 14 }, "bindings": { "enabled": { "state": "canForward" } }, "onClick": { "action": "set", "path": "command", "value": "forward" } },
+      { "id": "refresh", "type": "button", "text": "Refresh", "style": { "fontSize": 14 }, "onClick": { "action": "set", "path": "command", "value": "refresh" } },
+      { "id": "address", "type": "input", "label": "Address", "value": { "state": "address" }, "style": { "fontSize": 14 } },
+      { "id": "bookmarks", "type": "button", "text": "Bookmarks", "style": { "fontSize": 14 }, "onClick": { "action": "set", "path": "command", "value": "bookmark-toggle" } }
+      ] },
+      { "id": "find-panel", "type": "container", "layout": { "direction": "row", "gap": 6, "alignItems": "center" }, "bindings": { "visible": { "state": "findOpen" } }, "children": [
+        { "type": "text", "text": "Find in page", "style": { "fontSize": 14 } },
+        { "id": "find-query", "type": "input", "label": "Find in page", "value": { "state": "findQuery" }, "style": { "fontSize": 14 } },
+        { "id": "find-count", "type": "text", "text": { "state": "findCount" }, "style": { "fontSize": 14 } },
+        { "type": "button", "text": "Previous", "style": { "fontSize": 14 }, "onClick": { "action": "set", "path": "command", "value": "find-previous" } },
+        { "type": "button", "text": "Next", "style": { "fontSize": 14 }, "onClick": { "action": "set", "path": "command", "value": "find-next" } },
+        { "type": "button", "text": "Close", "style": { "fontSize": 14 }, "onClick": { "action": "set", "path": "command", "value": "find-close" } }
+      ] },
+      { "id": "tab-strip", "type": "container", "layout": { "direction": "row", "gap": 4 }, "bindings": { "visible": { "state": "tabStrip" } }, "children": [
+        { "id": "tab-list", "type": "repeat", "collection": "tabs", "layout": { "direction": "row", "gap": 3 }, "template": {
+          "id": "tab", "type": "button", "text": ["concat", { "item": "label" }, ["if", { "item": "active" }, " (current)", ""]], "style": { "fontSize": 12 },
+          "bindings": { "background": ["if", { "item": "active" }, "#B9D7FC", "#F5F7FA"] },
+          "onClick": { "action": "set", "path": "command", "value": ["concat", "tab-select-", { "item": "id" }] }
+        } },
+        { "id": "new-tab", "type": "button", "text": "New tab", "style": { "fontSize": 12 }, "onClick": { "action": "set", "path": "command", "value": "tab-new" } },
+        { "id": "close-tab", "type": "button", "text": "Close tab", "style": { "fontSize": 12 }, "onClick": { "action": "set", "path": "command", "value": "tab-close" } },
+        { "id": "recent", "type": "button", "text": "Recent", "style": { "fontSize": 12 }, "onClick": { "action": "set", "path": "command", "value": "recent-toggle" } },
+        { "id": "inspect-state", "type": "button", "text": ["if", { "state": "inspectOpen" }, "Hide state", "Inspect state"], "style": { "fontSize": 12 }, "onClick": { "action": "set", "path": "command", "value": "inspect-toggle" } }
+      ] },
+      { "id": "inspector", "type": "container", "layout": { "gap": 3, "padding": 4 }, "style": { "background": "#F5F7FA" }, "bindings": { "visible": { "state": "inspectOpen" } }, "children": [
+        { "type": "container", "layout": { "direction": "row", "gap": 4 }, "children": [
+          { "type": "button", "text": ["if", { "state": "inspectPicking" }, "Cancel pick (Esc)", "Pick element"], "style": { "fontSize": 12 }, "onClick": { "action": "set", "path": "command", "value": "inspect-pick" } },
+          { "type": "button", "text": "Show state", "bindings": { "visible": { "state": "inspectElement" } }, "style": { "fontSize": 12 }, "onClick": { "action": "set", "path": "command", "value": "inspect-state" } }
+        ] },
+        { "id": "inspect-warning", "type": "text", "text": { "state": "inspectWarning" }, "bindings": { "visible": { "state": "inspectHasWarning" } }, "style": { "fontSize": 13 } },
+        { "type": "button", "text": "Next warning", "bindings": { "visible": { "state": "inspectMoreWarnings" } }, "style": { "fontSize": 12 }, "onClick": { "action": "set", "path": "command", "value": "inspect-next-warning" } },
+        { "id": "inspect-json", "type": "text", "text": { "state": "inspectJson" }, "style": { "fontSize": 13 } },
+        { "id": "last-action", "type": "text", "text": { "state": "lastAction" }, "style": { "fontSize": 13 } },
+        { "type": "container", "layout": { "direction": "row", "gap": 4 }, "bindings": { "visible": { "state": "inspectPaged" } }, "children": [
+          { "type": "button", "text": "Previous page", "style": { "fontSize": 12 }, "bindings": { "enabled": { "state": "inspectPrevious" } }, "onClick": { "action": "set", "path": "command", "value": "inspect-previous" } },
+          { "type": "text", "text": { "state": "inspectPage" }, "style": { "fontSize": 12 } },
+          { "type": "button", "text": "Next page", "style": { "fontSize": 12 }, "bindings": { "enabled": { "state": "inspectNext" } }, "onClick": { "action": "set", "path": "command", "value": "inspect-next" } }
+        ] }
+      ] },
+      { "id": "recent-panel", "type": "container", "layout": { "gap": 3 }, "bindings": { "visible": { "state": "recentOpen" } }, "children": [
+        { "type": "text", "text": { "state": "recentMessage" }, "bindings": { "visible": ["eq", ["count", "recentEntries"], 0] } },
+        { "type": "repeat", "collection": "recentEntries", "template": {
+          "id": "recent-entry", "type": "button", "text": { "item": "label" }, "style": { "fontSize": 12 },
+          "onClick": { "action": "set", "path": "command", "value": ["concat", "recent-open-", { "item": "id" }] }
+        } }
+      ] },
+      { "id": "restore-session", "type": "button", "text": "Restore previous session", "style": { "fontSize": 12 }, "bindings": { "visible": { "state": "canRestore" } }, "onClick": { "action": "set", "path": "command", "value": "tab-restore" } },
+      { "type": "container", "layout": { "gap": 3 }, "bindings": { "visible": { "state": "hasRestoreNotice" } }, "children": [
+        { "type": "text", "text": { "state": "restoreNotice" }, "style": { "fontSize": 14 } },
+        { "type": "button", "text": "Dismiss session notice", "style": { "fontSize": 12 }, "onClick": { "action": "set", "path": "command", "value": "tab-dismiss-restore" } }
+      ] },
+      { "id": "bookmark-panel", "type": "container", "layout": { "gap": 4 }, "bindings": { "visible": { "state": "bookmarksOpen" } }, "children": [
+        { "type": "container", "layout": { "direction": "row", "gap": 4 }, "children": [
+          { "id": "bookmark-save", "type": "button", "text": "Save current", "onClick": { "action": "set", "path": "command", "value": "bookmark-save" } },
+          { "id": "bookmark-previous", "type": "button", "text": "Previous", "bindings": { "enabled": { "state": "bookmarkPrevious" } }, "onClick": { "action": "set", "path": "command", "value": "bookmark-previous" } },
+          { "id": "bookmark-next", "type": "button", "text": "Next", "bindings": { "enabled": { "state": "bookmarkNext" } }, "onClick": { "action": "set", "path": "command", "value": "bookmark-next" } }
+        ] },
+        { "type": "text", "id": "bookmark-status", "text": { "state": "bookmarkStatus" }, "style": { "fontSize": 14 } },
+        { "type": "container", "layout": { "gap": 4 }, "bindings": { "visible": { "state": "bookmarkSelected" } }, "children": [
+          { "id": "bookmark-name", "type": "input", "label": "Bookmark name", "value": { "state": "bookmarkName" } },
+          { "type": "container", "layout": { "direction": "row", "gap": 4 }, "children": [
+            { "id": "bookmark-open", "type": "button", "text": "Open bookmark", "onClick": { "action": "set", "path": "command", "value": "bookmark-open" } },
+            { "id": "bookmark-rename", "type": "button", "text": "Rename", "onClick": { "action": "set", "path": "command", "value": "bookmark-rename" } },
+            { "id": "bookmark-remove", "type": "button", "text": "Remove", "onClick": { "action": "set", "path": "command", "value": "bookmark-remove" } }
+          ] }
+        ] }
+      ] },
+      { "id": "component-status", "type": "text", "text": { "state": "pilotStatus" }, "bindings": { "visible": { "state": "pilotVisible" } }, "style": { "fontSize": 14, "color": "#514000" } },
+      { "id": "development-status", "type": "text", "text": { "state": "developmentStatus" }, "bindings": { "visible": { "state": "development" } }, "style": { "fontSize": 14, "color": "#7A3900" } },
+      { "id": "load-feedback", "type": "container", "layout": { "padding": 8, "gap": 4 }, "style": { "background": "#F0F3F9" }, "bindings": { "visible": { "state": "hasFeedback" } }, "children": [
+        { "id": "feedback-title", "type": "text", "text": { "state": "feedbackTitle" }, "style": { "fontSize": 14 } },
+        { "id": "feedback-source", "type": "text", "text": { "state": "feedbackSource" }, "style": { "fontSize": 12 } },
+        { "id": "feedback-detail", "type": "text", "text": { "state": "feedbackDetail" }, "bindings": { "visible": { "state": "feedbackError" } }, "style": { "fontSize": 14 } },
+        { "type": "container", "layout": { "direction": "row", "gap": 6 }, "children": [
+          { "id": "copy-load-details", "type": "button", "text": "Copy details", "style": { "fontSize": 12 }, "bindings": { "visible": { "state": "feedbackError" } }, "onClick": { "action": "set", "path": "command", "value": "copy-load-details" } },
+          { "id": "dismiss-load-feedback", "type": "button", "text": "Dismiss", "style": { "fontSize": 12 }, "onClick": { "action": "set", "path": "command", "value": "dismiss-load-feedback" } }
+        ] }
+      ] }
+    ]
+  }
+}

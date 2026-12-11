@@ -1,0 +1,8 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": ["/examples/*.json", "!/examples/component-pilot-grant.json", "**/*.page.json"],
+      "url": "./schemas/page-v1.schema.json"
+    }
+  ]
+}

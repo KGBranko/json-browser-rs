@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "title": "Wrapping row regression",
+  "state": {
+    "count": 0,
+    "copy": "This paragraph should wrap within the available row width instead of pushing the next control outside the viewport."
+  },
+  "root": {
+    "type": "container",
+    "layout": { "gap": 14, "padding": 20 },
+    "children": [
+      { "id": "counter", "type": "text", "text": ["concat", "Count: ", { "state": "count" }] },
+      {
+        "id": "row", "type": "container",
+        "layout": { "direction": "row", "gap": 12 },
+        "children": [
+          {
+            "id": "details", "type": "container",
+            "layout": { "gap": 8, "padding": 4 },
+            "children": [
+              { "id": "copy", "type": "text", "text": { "state": "copy" } },
+              { "id": "note", "type": "text", "text": "Text below the paragraph." }
+            ]
+          },
+          { "id": "button", "type": "button", "text": "Add", "onClick": { "action": "add", "path": "count", "value": 1 } }
+        ]
+      },
+      { "id": "footer", "type": "text", "text": "Footer stays below the complete row." }
+    ]
+  }
+}

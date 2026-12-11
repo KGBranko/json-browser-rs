@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "title": "JSON Browser — Dynamic nodes",
+  "state": { "count": 0 },
+  "root": {
+    "id": "app", "type": "container",
+    "layout": { "gap": 14, "padding": 24 },
+    "children": [
+      { "id": "heading", "type": "text", "text": "Dynamic JSON UI", "style": { "fontSize": 30 } },
+      { "type": "text", "text": "Add a card, update the counter, then remove the card." },
+      { "id": "counter-label", "type": "text", "text": ["concat", "Count: ", { "state": "count" }] },
+      { "id": "increment-button", "type": "button", "text": "Increase count", "onClick": { "action": "add", "path": "count", "value": 1 } },
+      {
+        "id": "append-button", "type": "button", "text": "Add card (one at a time)",
+        "onClick": {
+          "action": "append", "parent": "cards",
+          "node": {
+            "id": "dynamic-card", "type": "container",
+            "layout": { "gap": 10, "padding": 14 },
+            "style": { "background": "#E9EEF9" },
+            "children": [
+              { "id": "dynamic-label", "type": "text", "text": ["concat", "This new card reads count: ", { "state": "count" }] },
+              { "id": "remove-button", "type": "button", "text": "Remove this card", "onClick": { "action": "remove", "target": "dynamic-card" } }
+            ]
+          }
+        }
+      },
+      { "id": "cards", "type": "container", "layout": { "gap": 10 }, "children": [] },
+      { "id": "static-label", "type": "text", "text": "My node and cached text survive every insertion and removal." }
+    ]
+  }
+}

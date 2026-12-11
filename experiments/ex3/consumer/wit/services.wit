@@ -1,0 +1,14 @@
+package json-browser:ex3@0.1.0;
+
+interface task-service {
+    summarize: func(total: u32, completed: u32) -> result<string>;
+}
+
+interface client {
+    render: func(total: u32, completed: u32) -> result<string>;
+}
+
+world consumer {
+    import task-service;
+    export client;
+}

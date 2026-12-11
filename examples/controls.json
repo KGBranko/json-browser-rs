@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "title": "Checkbox and select",
+  "state": {"done": false, "priority": "normal", "enabled": true, "shown": true},
+  "root": {
+    "type": "container", "layout": {"padding": 24, "gap": 16},
+    "children": [
+      {"type": "text", "text": "Checkbox and select", "style": {"fontSize": 28}},
+      {"type": "text", "text": "Tab moves focus. Enter/Space toggles a checkbox or opens a select. Arrows and Home/End navigate choices; Enter/Space chooses and Escape cancels. Closed selects accept arrows directly."},
+      {"type": "checkbox", "id": "done", "label": "Completed", "value": {"state": "done"}, "bindings": {"enabled": {"state": "enabled"}, "visible": {"state": "shown"}}},
+      {"type": "select", "id": "priority", "label": "Priority", "value": {"state": "priority"}, "options": [{"value": "low", "label": "Low"}, {"value": "normal", "label": "Normal"}, {"value": "high", "label": "High"}], "bindings": {"enabled": {"state": "enabled"}, "visible": {"state": "shown"}}},
+      {"type": "text", "id": "summary", "text": ["concat", "Completed: ", {"state": "done"}, "; priority: ", {"state": "priority"}]},
+      {"type": "button", "id": "enabled", "text": "Toggle controls enabled", "onClick": {"action": "toggle", "path": "enabled"}},
+      {"type": "button", "id": "shown", "text": "Toggle controls visible", "onClick": {"action": "toggle", "path": "shown"}},
+      {"type": "button", "id": "show-priority", "text": "Show priority", "onClick": {"action": "alert", "message": ["concat", "Current priority: ", {"state": "priority"}]}}
+    ]
+  }
+}

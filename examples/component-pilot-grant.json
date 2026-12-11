@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "mounts": [
+    {"instance": "rating-a", "parent": "rating-a-slot", "candidates": ["../target/component-pilot/rating-a.wasm", "../target/component-pilot/rating-b.wasm"], "properties": {"label": {"literal": "Quality A"}, "value": {"state": "ratingA"}, "enabled": {"state": "enabledA"}}, "events": {"change": "ratingA"}},
+    {"instance": "rating-b", "parent": "rating-b-slot", "candidates": ["../target/component-pilot/rating-a.wasm", "../target/component-pilot/rating-b.wasm"], "properties": {"label": {"literal": "Quality B"}, "value": {"state": "ratingB"}, "enabled": {"literal": true}}, "events": {"change": "ratingB"}},
+    {"instance": "progress-a", "parent": "progress-slot", "candidates": ["../target/component-pilot/progress.wasm"], "properties": {"label": {"literal": "Quality A progress"}, "value": {"state": "ratingA"}}, "events": {}},
+    {"instance": "percent", "parent": "percent-slot", "candidates": ["../target/component-pilot/progress100.wasm"], "properties": {"label": {"literal": "Independent percent"}, "value": {"state": "percent"}}, "events": {}}
+  ]
+}

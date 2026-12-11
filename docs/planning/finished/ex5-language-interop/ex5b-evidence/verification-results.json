@@ -1,0 +1,539 @@
+{
+  "hostBefore": "688270E0EE1F65F28EE68C51904699A65EF35BF765B36397084C184BD019E9AE",
+  "hostAfter": "688270E0EE1F65F28EE68C51904699A65EF35BF765B36397084C184BD019E9AE",
+  "hostUnchanged": true,
+  "passed": true,
+  "expectedCaseCount": 26,
+  "caseCount": 26,
+  "failureCount": 0,
+  "hashes": [
+    {
+      "path": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "sha256": "688270E0EE1F65F28EE68C51904699A65EF35BF765B36397084C184BD019E9AE"
+    },
+    {
+      "path": "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm",
+      "sha256": "9218E62F5CF42544D2FBC987363BA9B2E17B8313E951B091F426BA846BE3F80F"
+    },
+    {
+      "path": "C:\\projects\\json-browser\\target\\ex5b-author\\output\\b.wasm",
+      "sha256": "0414CBAE18325F1B2359A47CD58206FCAB5C12AB1F5C5C11BABB88D2E6E633CB"
+    },
+    {
+      "path": "C:\\projects\\json-browser\\target\\ex5b-author\\summary-a.c",
+      "sha256": "0E9BB2DF7071A6A0D5F6357CE85AF4431C6A9EF3EA4ADBD1F1E1BB7E68B34298"
+    },
+    {
+      "path": "C:\\projects\\json-browser\\target\\ex5b-author\\summary-b.c",
+      "sha256": "EB16930EF073D8B2917BC60415A2328F8ECE40E1FDB9959F25F2ADDE9A4C8398"
+    },
+    {
+      "path": "C:\\projects\\json-browser\\target\\ex5b-author\\author-summary.h",
+      "sha256": "43FD720E08FECC4ADA6706F1260D9BD2D04F2190000980C04B419113AFAFDBAD"
+    },
+    {
+      "path": "C:\\projects\\json-browser\\target\\ex5b-author\\build.ps1",
+      "sha256": "D4751CB87DA652385518B5C4C658804531277E5524FDF5057ECBD3DE5452BB33"
+    },
+    {
+      "path": "C:\\projects\\json-browser\\target\\ex5b-author\\verify.ps1",
+      "sha256": "16E2F8EBE93E4D4C74DCBDB788AD378B4254928BE746EB7851451D1571F82C6A"
+    },
+    {
+      "path": "C:\\projects\\json-browser\\target\\ex5b-author\\wit\\summary.wit",
+      "sha256": "C83BC25885C781597743AF1A6676FB04183E2E0741F1A10D40AF16CDB0EDD3BF"
+    }
+  ],
+  "results": [
+    {
+      "name": "A/0/0",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm",
+        "0",
+        "0"
+      ],
+      "expectedExit": 0,
+      "expectedText": "result=\"Author A: complete=0%; remaining=0.\"",
+      "expectedPattern": "",
+      "exitCode": 0,
+      "output": [
+        "result=\"Author A: complete=0%; remaining=0.\"",
+        "component_bytes=52400 compile_ms=181.185 first_fresh_store_ms=0.220 fuel_used=1041 calls=1"
+      ],
+      "passed": true
+    },
+    {
+      "name": "A/2/1",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm",
+        "2",
+        "1"
+      ],
+      "expectedExit": 0,
+      "expectedText": "result=\"Author A: complete=50%; remaining=1.\"",
+      "expectedPattern": "",
+      "exitCode": 0,
+      "output": [
+        "result=\"Author A: complete=50%; remaining=1.\"",
+        "component_bytes=52400 compile_ms=180.101 first_fresh_store_ms=0.216 fuel_used=1104 calls=1"
+      ],
+      "passed": true
+    },
+    {
+      "name": "A/3/1",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm",
+        "3",
+        "1"
+      ],
+      "expectedExit": 0,
+      "expectedText": "result=\"Author A: complete=33%; remaining=2.\"",
+      "expectedPattern": "",
+      "exitCode": 0,
+      "output": [
+        "result=\"Author A: complete=33%; remaining=2.\"",
+        "component_bytes=52400 compile_ms=183.623 first_fresh_store_ms=0.227 fuel_used=1104 calls=1"
+      ],
+      "passed": true
+    },
+    {
+      "name": "A/4294967295/0",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm",
+        "4294967295",
+        "0"
+      ],
+      "expectedExit": 0,
+      "expectedText": "result=\"Author A: complete=0%; remaining=4294967295.\"",
+      "expectedPattern": "",
+      "exitCode": 0,
+      "output": [
+        "result=\"Author A: complete=0%; remaining=4294967295.\"",
+        "component_bytes=52400 compile_ms=182.211 first_fresh_store_ms=0.229 fuel_used=1470 calls=1"
+      ],
+      "passed": true
+    },
+    {
+      "name": "A/4294967295/4294967294",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm",
+        "4294967295",
+        "4294967294"
+      ],
+      "expectedExit": 0,
+      "expectedText": "result=\"Author A: complete=99%; remaining=1.\"",
+      "expectedPattern": "",
+      "exitCode": 0,
+      "output": [
+        "result=\"Author A: complete=99%; remaining=1.\"",
+        "component_bytes=52400 compile_ms=181.753 first_fresh_store_ms=0.239 fuel_used=1104 calls=1"
+      ],
+      "passed": true
+    },
+    {
+      "name": "A/4294967295/4294967295",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm",
+        "4294967295",
+        "4294967295"
+      ],
+      "expectedExit": 0,
+      "expectedText": "result=\"Author A: complete=100%; remaining=0.\"",
+      "expectedPattern": "",
+      "exitCode": 0,
+      "output": [
+        "result=\"Author A: complete=100%; remaining=0.\"",
+        "component_bytes=52400 compile_ms=185.553 first_fresh_store_ms=0.242 fuel_used=1158 calls=1"
+      ],
+      "passed": true
+    },
+    {
+      "name": "A/1/2",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm",
+        "1",
+        "2"
+      ],
+      "expectedExit": 1,
+      "expectedText": "",
+      "expectedPattern": "invalid-counts",
+      "exitCode": 1,
+      "output": [
+        "EX1 error: guest rejected input: CalculationError { code: 0, name: \"invalid-counts\", message: \"\" }"
+      ],
+      "passed": true
+    },
+    {
+      "name": "A/0/1",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm",
+        "0",
+        "1"
+      ],
+      "expectedExit": 1,
+      "expectedText": "",
+      "expectedPattern": "invalid-counts",
+      "exitCode": 1,
+      "output": [
+        "EX1 error: guest rejected input: CalculationError { code: 0, name: \"invalid-counts\", message: \"\" }"
+      ],
+      "passed": true
+    },
+    {
+      "name": "A/100-calls",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm",
+        "2",
+        "1",
+        "100"
+      ],
+      "expectedExit": 0,
+      "expectedText": "result=\"Author A: complete=50%; remaining=1.\"",
+      "expectedPattern": "\\bcalls=100\\b",
+      "exitCode": 0,
+      "output": [
+        "result=\"Author A: complete=50%; remaining=1.\"",
+        "component_bytes=52400 compile_ms=181.244 first_fresh_store_ms=0.218 fuel_used=1104 calls=100",
+        "repeated_fresh_store_mean_ms=0.067"
+      ],
+      "passed": true
+    },
+    {
+      "name": "B/0/0",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\output\\b.wasm",
+        "0",
+        "0"
+      ],
+      "expectedExit": 0,
+      "expectedText": "result=\"Author B: complete=0%; remaining=0.\"",
+      "expectedPattern": "",
+      "exitCode": 0,
+      "output": [
+        "result=\"Author B: complete=0%; remaining=0.\"",
+        "component_bytes=52400 compile_ms=178.935 first_fresh_store_ms=0.216 fuel_used=1041 calls=1"
+      ],
+      "passed": true
+    },
+    {
+      "name": "B/2/1",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\output\\b.wasm",
+        "2",
+        "1"
+      ],
+      "expectedExit": 0,
+      "expectedText": "result=\"Author B: complete=50%; remaining=1.\"",
+      "expectedPattern": "",
+      "exitCode": 0,
+      "output": [
+        "result=\"Author B: complete=50%; remaining=1.\"",
+        "component_bytes=52400 compile_ms=182.927 first_fresh_store_ms=0.238 fuel_used=1104 calls=1"
+      ],
+      "passed": true
+    },
+    {
+      "name": "B/3/1",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\output\\b.wasm",
+        "3",
+        "1"
+      ],
+      "expectedExit": 0,
+      "expectedText": "result=\"Author B: complete=33%; remaining=2.\"",
+      "expectedPattern": "",
+      "exitCode": 0,
+      "output": [
+        "result=\"Author B: complete=33%; remaining=2.\"",
+        "component_bytes=52400 compile_ms=183.732 first_fresh_store_ms=0.232 fuel_used=1104 calls=1"
+      ],
+      "passed": true
+    },
+    {
+      "name": "B/4294967295/0",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\output\\b.wasm",
+        "4294967295",
+        "0"
+      ],
+      "expectedExit": 0,
+      "expectedText": "result=\"Author B: complete=0%; remaining=4294967295.\"",
+      "expectedPattern": "",
+      "exitCode": 0,
+      "output": [
+        "result=\"Author B: complete=0%; remaining=4294967295.\"",
+        "component_bytes=52400 compile_ms=183.152 first_fresh_store_ms=0.227 fuel_used=1470 calls=1"
+      ],
+      "passed": true
+    },
+    {
+      "name": "B/4294967295/4294967294",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\output\\b.wasm",
+        "4294967295",
+        "4294967294"
+      ],
+      "expectedExit": 0,
+      "expectedText": "result=\"Author B: complete=99%; remaining=1.\"",
+      "expectedPattern": "",
+      "exitCode": 0,
+      "output": [
+        "result=\"Author B: complete=99%; remaining=1.\"",
+        "component_bytes=52400 compile_ms=180.075 first_fresh_store_ms=0.236 fuel_used=1104 calls=1"
+      ],
+      "passed": true
+    },
+    {
+      "name": "B/4294967295/4294967295",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\output\\b.wasm",
+        "4294967295",
+        "4294967295"
+      ],
+      "expectedExit": 0,
+      "expectedText": "result=\"Author B: complete=100%; remaining=0.\"",
+      "expectedPattern": "",
+      "exitCode": 0,
+      "output": [
+        "result=\"Author B: complete=100%; remaining=0.\"",
+        "component_bytes=52400 compile_ms=180.106 first_fresh_store_ms=0.235 fuel_used=1158 calls=1"
+      ],
+      "passed": true
+    },
+    {
+      "name": "B/1/2",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\output\\b.wasm",
+        "1",
+        "2"
+      ],
+      "expectedExit": 1,
+      "expectedText": "",
+      "expectedPattern": "invalid-counts",
+      "exitCode": 1,
+      "output": [
+        "EX1 error: guest rejected input: CalculationError { code: 0, name: \"invalid-counts\", message: \"\" }"
+      ],
+      "passed": true
+    },
+    {
+      "name": "B/0/1",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\output\\b.wasm",
+        "0",
+        "1"
+      ],
+      "expectedExit": 1,
+      "expectedText": "",
+      "expectedPattern": "invalid-counts",
+      "exitCode": 1,
+      "output": [
+        "EX1 error: guest rejected input: CalculationError { code: 0, name: \"invalid-counts\", message: \"\" }"
+      ],
+      "passed": true
+    },
+    {
+      "name": "B/100-calls",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\output\\b.wasm",
+        "2",
+        "1",
+        "100"
+      ],
+      "expectedExit": 0,
+      "expectedText": "result=\"Author B: complete=50%; remaining=1.\"",
+      "expectedPattern": "\\bcalls=100\\b",
+      "exitCode": 0,
+      "output": [
+        "result=\"Author B: complete=50%; remaining=1.\"",
+        "component_bytes=52400 compile_ms=181.797 first_fresh_store_ms=0.234 fuel_used=1104 calls=100",
+        "repeated_fresh_store_mean_ms=0.068"
+      ],
+      "passed": true
+    },
+    {
+      "name": "fixture-trap",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5-components\\fixture-trap.wasm",
+        "2",
+        "1"
+      ],
+      "expectedExit": 1,
+      "expectedText": "",
+      "expectedPattern": "unreachable|trap",
+      "exitCode": 1,
+      "output": [
+        "EX1 error: wasm trap: wasm `unreachable` instruction executed: error while executing at wasm backtrace:: guest call or canonical post-return failed"
+      ],
+      "passed": true
+    },
+    {
+      "name": "recovery-after-fixture-trap",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm",
+        "2",
+        "1"
+      ],
+      "expectedExit": 0,
+      "expectedText": "result=\"Author A: complete=50%; remaining=1.\"",
+      "expectedPattern": "",
+      "exitCode": 0,
+      "output": [
+        "result=\"Author A: complete=50%; remaining=1.\"",
+        "component_bytes=52400 compile_ms=181.687 first_fresh_store_ms=0.240 fuel_used=1104 calls=1"
+      ],
+      "passed": true
+    },
+    {
+      "name": "fixture-loop",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5-components\\fixture-loop.wasm",
+        "2",
+        "1"
+      ],
+      "expectedExit": 1,
+      "expectedText": "",
+      "expectedPattern": "fuel",
+      "exitCode": 1,
+      "output": [
+        "EX1 error: wasm trap: all fuel consumed by WebAssembly: error while executing at wasm backtrace:: guest call or canonical post-return failed"
+      ],
+      "passed": true
+    },
+    {
+      "name": "recovery-after-fixture-loop",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm",
+        "2",
+        "1"
+      ],
+      "expectedExit": 0,
+      "expectedText": "result=\"Author A: complete=50%; remaining=1.\"",
+      "expectedPattern": "",
+      "exitCode": 0,
+      "output": [
+        "result=\"Author A: complete=50%; remaining=1.\"",
+        "component_bytes=52400 compile_ms=181.589 first_fresh_store_ms=0.241 fuel_used=1104 calls=1"
+      ],
+      "passed": true
+    },
+    {
+      "name": "fixture-memory",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5-components\\fixture-memory.wasm",
+        "2",
+        "1"
+      ],
+      "expectedExit": 1,
+      "expectedText": "",
+      "expectedPattern": "memory.*grow|grow.*memory|memory.*limit|memory.*fail|failed.*memory",
+      "exitCode": 1,
+      "output": [
+        "EX1 error: forcing trap when growing memory to 33685504 bytes: error while executing at wasm backtrace:: guest call or canonical post-return failed"
+      ],
+      "passed": true
+    },
+    {
+      "name": "recovery-after-fixture-memory",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm",
+        "2",
+        "1"
+      ],
+      "expectedExit": 0,
+      "expectedText": "result=\"Author A: complete=50%; remaining=1.\"",
+      "expectedPattern": "",
+      "exitCode": 0,
+      "output": [
+        "result=\"Author A: complete=50%; remaining=1.\"",
+        "component_bytes=52400 compile_ms=182.844 first_fresh_store_ms=0.248 fuel_used=1104 calls=1"
+      ],
+      "passed": true
+    },
+    {
+      "name": "fixture-oversized",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5-components\\fixture-oversized.wasm",
+        "2",
+        "1"
+      ],
+      "expectedExit": 1,
+      "expectedText": "",
+      "expectedPattern": "output exceeds 1024",
+      "exitCode": 1,
+      "output": [
+        "EX1 error: guest output exceeds 1024-byte limit"
+      ],
+      "passed": true
+    },
+    {
+      "name": "recovery-after-fixture-oversized",
+      "executable": "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe",
+      "arguments": [
+        "run",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm",
+        "2",
+        "1"
+      ],
+      "expectedExit": 0,
+      "expectedText": "result=\"Author A: complete=50%; remaining=1.\"",
+      "expectedPattern": "",
+      "exitCode": 0,
+      "output": [
+        "result=\"Author A: complete=50%; remaining=1.\"",
+        "component_bytes=52400 compile_ms=187.239 first_fresh_store_ms=0.243 fuel_used=1104 calls=1"
+      ],
+      "passed": true
+    }
+  ]
+}

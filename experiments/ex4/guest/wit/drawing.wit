@@ -1,0 +1,10 @@
+package json-browser:ex4@0.1.0;
+
+interface drawing {
+    describe: func() -> string;
+}
+
+world custom-control {
+    export json-browser:ex2/composition@0.2.0;
+    export drawing;
+}

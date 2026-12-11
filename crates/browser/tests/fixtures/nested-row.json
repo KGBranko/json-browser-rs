@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "title": "Nested row fixture",
+  "state": { "count": 3 },
+  "root": {
+    "type": "container",
+    "layout": { "direction": "row", "gap": 12, "padding": 20 },
+    "children": [
+      {
+        "type": "container",
+        "layout": { "gap": 8, "padding": 5 },
+        "children": [
+          { "id": "label", "type": "text", "text": ["concat", "Nested: ", { "state": "count" }] }
+        ]
+      },
+      { "id": "button", "type": "button", "text": "Add two", "onClick": { "action": "add", "path": "count", "value": 2 } }
+    ]
+  }
+}

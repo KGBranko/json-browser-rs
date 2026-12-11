@@ -1,0 +1,27 @@
+[package]
+name = "ex3-provider"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wit-bindgen = { version = "=0.63.0", default-features = false, features = ["macros", "realloc", "std"] }
+
+[features]
+variant-b = []
+trap = []
+spin = []
+oversized = []
+
+[profile.release]
+opt-level = "s"
+panic = "abort"
+
+[lints.rust]
+unsafe_code = "deny"

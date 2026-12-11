@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "title": "Native accessibility",
+  "state": {"name": "Ada", "notes": "First line\nSecond line", "done": false, "priority": "normal", "count": 0, "enabled": true, "shown": true},
+  "root": {
+    "type": "container", "layout": {"padding": 20, "gap": 10},
+    "children": [
+      {"type": "text", "text": "Native accessibility", "style": {"fontSize": 24}},
+      {"id": "name", "type": "input", "label": "Name", "value": {"state": "name"}, "bindings": {"enabled": {"state": "enabled"}, "visible": {"state": "shown"}}},
+      {"id": "notes", "type": "textarea", "label": "Notes", "value": {"state": "notes"}, "bindings": {"enabled": {"state": "enabled"}, "visible": {"state": "shown"}}},
+      {"id": "done", "type": "checkbox", "label": "Completed", "value": {"state": "done"}, "bindings": {"enabled": {"state": "enabled"}, "visible": {"state": "shown"}}},
+      {"id": "priority", "type": "select", "label": "Priority", "value": {"state": "priority"}, "options": [{"value": "low", "label": "Low"}, {"value": "normal", "label": "Normal"}, {"value": "high", "label": "High"}], "bindings": {"enabled": {"state": "enabled"}, "visible": {"state": "shown"}}},
+      {"id": "add", "type": "button", "text": "Add one", "onClick": {"action": "add", "path": "count", "value": 1}},
+      {"id": "summary", "type": "text", "text": ["concat", "Count: ", {"state": "count"}, "; completed: ", {"state": "done"}, "; priority: ", {"state": "priority"}]},
+      {"id": "enabled", "type": "button", "text": "Toggle controls enabled", "onClick": {"action": "toggle", "path": "enabled"}},
+      {"id": "shown", "type": "button", "text": "Toggle controls visible", "onClick": {"action": "toggle", "path": "shown"}}
+    ]
+  }
+}

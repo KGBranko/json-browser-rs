@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "title": "Reusable components",
+  "state": {"ratingA": 2, "ratingB": 1, "percent": 37, "enabledA": true, "notes": "Unrelated application edit"},
+  "root": {"type": "container", "id": "page", "layout": {"padding": 16, "gap": 12}, "children": [
+    {"type": "text", "text": "Two independent ratings and property-driven progress", "style": {"fontSize": 22}},
+    {"type": "input", "id": "notes", "label": "Application notes", "value": {"state": "notes"}},
+    {"type": "container", "layout": {"direction": "row", "gap": 8}, "children": [
+      {"type": "button", "text": "37 percent", "onClick": {"action": "set", "path": "percent", "value": 37}},
+      {"type": "button", "text": "63 percent", "onClick": {"action": "set", "path": "percent", "value": 63}},
+      {"type": "checkbox", "label": "Rating A enabled", "value": {"state": "enabledA"}}
+    ]},
+    {"type": "container", "id": "percent-slot", "children": []},
+    {"type": "container", "id": "progress-slot", "children": []},
+    {"type": "container", "id": "rating-a-slot", "children": []},
+    {"type": "container", "id": "rating-b-slot", "children": []}
+  ]}
+}

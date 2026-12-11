@@ -1,0 +1,23 @@
+[package]
+name = "json-browser-ex3-host"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[workspace]
+
+[dependencies]
+anyhow = "1"
+wasmtime = { version = "=49.0.3", default-features = false, features = ["std", "runtime", "cranelift", "component-model", "anyhow"] }
+wit-component = "=0.262.0"
+json-browser-local-package = { path = "../../local-package" }
+
+[dev-dependencies]
+wat = "=1.262.0"
+serde_json = "1"
+sha2 = "0.10"
+ring = "=0.17.14"
+
+[lints.rust]
+unsafe_code = "forbid"

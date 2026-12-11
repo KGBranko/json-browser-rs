@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "title": "EX1 calculation worker check",
+  "state": {
+    "total": 2,
+    "completed": 1,
+    "summary": "Not calculated yet.",
+    "note": "Edit this field"
+  },
+  "root": {
+    "type": "container",
+    "layout": { "padding": 20, "gap": 12 },
+    "children": [
+      { "type": "text", "text": "EX1 calculation worker check", "style": { "fontSize": 24 } },
+      { "type": "button", "text": "Calculate", "onClick": { "action": "ex1calculate", "module": "task-summary", "inputs": [{ "state": "total" }, { "state": "completed" }], "output": "summary" } },
+      { "type": "text", "text": { "state": "summary" } },
+      { "type": "button", "text": "Navigate away", "onClick": { "action": "navigate", "path": "../../examples/hello.json" } },
+      { "type": "text", "text": ["concat", "Total: ", { "state": "total" }, "; completed: ", { "state": "completed" }] },
+      { "type": "button", "text": "Add one total", "onClick": { "action": "add", "path": "total", "value": 1 } },
+      { "type": "button", "text": "Add one completed", "onClick": { "action": "add", "path": "completed", "value": 1 } },
+      { "type": "input", "value": { "state": "note" } },
+      { "type": "text", "text": "Editable summary for output-conflict checks:" },
+      { "type": "input", "value": { "state": "summary" } },
+      { "type": "text", "text": "Scroll content. The note field, window size and scrolling remain independent of the calculation. Reload resets this document to its initial values. Navigation opens the hello example and revokes the module grant. Returning through browser history will report missing authorization. Restart the application with its explicit local configuration to authorize it again." },
+      { "type": "text", "text": "End of the worker check document." }
+    ]
+  }
+}

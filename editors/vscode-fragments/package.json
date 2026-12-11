@@ -1,0 +1,12 @@
+{
+  "name": "json-browser-fragments",
+  "displayName": "JSON Browser Fragment Inputs",
+  "description": "Complete and check fragment props using definitions in the open JSON Browser page.",
+  "version": "0.1.0",
+  "publisher": "json-browser",
+  "license": "MIT OR Apache-2.0",
+  "engines": {"vscode": "^1.85.0"},
+  "activationEvents": ["onLanguage:json"],
+  "main": "./extension.js",
+  "dependencies": {"jsonc-parser": "3.3.1"}
+}

@@ -1,0 +1,1 @@
+{"version":1,"properties":{"label":{"type":"string","maxBytes":256},"value":{"type":"u32","min":0,"max":100}},"events":{},"root":{"type":"container","id":"root","layout":{"direction":"column","gap":6,"padding":4},"children":[{"type":"text","id":"caption"},{"type":"surface","id":"bar","width":300,"height":40,"semantics":{"role":"progress","label":"label","value":"value"}}]}}

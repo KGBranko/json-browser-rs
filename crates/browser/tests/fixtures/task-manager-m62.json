@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "title": "JSON Browser — Task manager",
+  "state": {
+    "firstSelected": true,
+    "firstTitle": "Review the project plan",
+    "secondTitle": "Write the release notes",
+    "firstDone": false,
+    "secondDone": false,
+    "firstNotes": "Check scope, dependencies and acceptance criteria.",
+    "secondNotes": "Summarize changes and verification for the release.",
+    "showNotes": false,
+    "hideCompleted": false,
+    "draft": ""
+  },
+  "root": {
+    "id": "app", "type": "container", "layout": { "gap": 18, "padding": 24 },
+    "children": [
+      { "type": "text", "text": "My tasks", "style": { "fontSize": 30 } },
+      { "id": "progress", "type": "text", "text": ["concat", "Completed: ", ["if", { "state": "firstDone" }, ["if", { "state": "secondDone" }, 2, 1], ["if", { "state": "secondDone" }, 1, 0]], " / 2"] },
+      { "id": "filter-completed", "type": "button", "text": ["if", { "state": "hideCompleted" }, "Show completed tasks", "Hide completed tasks"], "onClick": { "action": "toggle", "path": "hideCompleted" } },
+      {
+        "type": "container", "layout": { "direction": "row", "gap": 18 },
+        "children": [
+          {
+            "id": "sidebar", "type": "container", "layout": { "gap": 12, "padding": 16 }, "style": { "background": "#E9EEF9" },
+            "children": [
+              { "type": "text", "text": "Task overview", "style": { "fontSize": 22 } },
+              { "id": "select-first", "type": "button", "bindings": { "background": ["if", { "state": "firstSelected" }, "#2F5ED2", "#5F6C88"] }, "text": ["if", { "state": "firstSelected" }, "Task 1 · selected", "Select task 1"], "onClick": { "action": "set", "path": "firstSelected", "value": true } },
+              { "id": "select-second", "type": "button", "bindings": { "background": ["if", { "state": "firstSelected" }, "#5F6C88", "#2F5ED2"] }, "text": ["if", { "state": "firstSelected" }, "Select task 2", "Task 2 · selected"], "onClick": { "action": "set", "path": "firstSelected", "value": false } },
+              { "type": "text", "text": "Selected task", "style": { "fontSize": 18 } },
+              { "id": "selected-title", "type": "text", "text": ["if", { "state": "firstSelected" }, { "state": "firstTitle" }, { "state": "secondTitle" }] },
+              { "id": "selected-status", "type": "text", "text": ["if", { "state": "firstSelected" }, ["if", { "state": "firstDone" }, "Completed", "In progress"], ["if", { "state": "secondDone" }, "Completed", "In progress"]] },
+              { "id": "toggle-notes", "type": "button", "text": ["if", { "state": "showNotes" }, "Hide notes", "Show notes"], "onClick": { "action": "toggle", "path": "showNotes" } },
+              { "id": "notes-section", "type": "container", "bindings": { "visible": { "state": "showNotes" } }, "layout": { "gap": 8 }, "children": [
+                { "type": "text", "text": "Selected task notes" },
+                { "id": "selected-notes", "type": "text", "text": ["if", { "state": "showNotes" }, ["if", { "state": "firstSelected" }, { "state": "firstNotes" }, { "state": "secondNotes" }], ""] }
+              ] },
+              { "type": "text", "text": "Draft title" },
+              { "id": "draft", "type": "input", "value": { "state": "draft" } },
+              { "id": "copy-selected", "type": "button", "text": "Copy selected title", "onClick": { "action": "set", "path": "draft", "value": ["if", { "state": "firstSelected" }, { "state": "firstTitle" }, { "state": "secondTitle" }] } },
+              { "id": "clear-draft", "type": "button", "text": "Clear draft", "onClick": { "action": "set", "path": "draft", "value": "" } }
+            ]
+          },
+          {
+            "id": "tasks", "type": "container", "layout": { "gap": 18 },
+            "children": [
+              { "type": "text", "text": "Edit your tasks", "style": { "fontSize": 22 } },
+              { "id": "empty-tasks", "type": "text", "text": "No incomplete tasks.", "bindings": { "visible": ["if", { "state": "hideCompleted" }, ["if", { "state": "firstDone" }, { "state": "secondDone" }, false], false] } },
+              {
+                "id": "first-task", "type": "container", "layout": { "gap": 12, "padding": 16 }, "bindings": { "visible": ["if", { "state": "hideCompleted" }, ["if", { "state": "firstDone" }, false, true], true], "background": ["if", { "state": "firstDone" }, "#E8F4EA", "#F0F2F7"] },
+                "children": [
+                  { "id": "first-task-label", "type": "text", "text": "Task 1", "style": { "fontSize": 18 }, "bindings": { "color": ["if", { "state": "firstDone" }, "#256B35", "#202020"] } },
+                  { "id": "first-title", "type": "input", "value": { "state": "firstTitle" }, "bindings": { "enabled": ["if", { "state": "firstDone" }, false, true] } },
+                  { "id": "toggle-first", "type": "button", "text": ["if", { "state": "firstDone" }, "Reopen task", "Mark complete"], "onClick": { "action": "toggle", "path": "firstDone" } },
+                  { "id": "apply-first", "type": "button", "text": "Use draft title", "bindings": { "enabled": ["if", { "state": "firstDone" }, false, true] }, "onClick": { "action": "set", "path": "firstTitle", "value": { "state": "draft" } } },
+                  { "id": "first-notes-section", "type": "container", "layout": { "gap": 12 }, "bindings": { "visible": { "state": "showNotes" } }, "children": [
+                    { "type": "text", "text": "Notes" },
+                    { "id": "first-notes", "type": "input", "value": { "state": "firstNotes" }, "bindings": { "enabled": ["if", { "state": "firstDone" }, false, true] } }
+                  ] }
+                ]
+              },
+              {
+                "id": "second-task", "type": "container", "layout": { "gap": 12, "padding": 16 }, "bindings": { "visible": ["if", { "state": "hideCompleted" }, ["if", { "state": "secondDone" }, false, true], true], "background": ["if", { "state": "secondDone" }, "#E8F4EA", "#F0F2F7"] },
+                "children": [
+                  { "id": "second-task-label", "type": "text", "text": "Task 2", "style": { "fontSize": 18 }, "bindings": { "color": ["if", { "state": "secondDone" }, "#256B35", "#202020"] } },
+                  { "id": "second-title", "type": "input", "value": { "state": "secondTitle" }, "bindings": { "enabled": ["if", { "state": "secondDone" }, false, true] } },
+                  { "id": "toggle-second", "type": "button", "text": ["if", { "state": "secondDone" }, "Reopen task", "Mark complete"], "onClick": { "action": "toggle", "path": "secondDone" } },
+                  { "id": "apply-second", "type": "button", "text": "Use draft title", "bindings": { "enabled": ["if", { "state": "secondDone" }, false, true] }, "onClick": { "action": "set", "path": "secondTitle", "value": { "state": "draft" } } },
+                  { "id": "second-notes-section", "type": "container", "layout": { "gap": 12 }, "bindings": { "visible": { "state": "showNotes" } }, "children": [
+                    { "type": "text", "text": "Notes" },
+                    { "id": "second-notes", "type": "input", "value": { "state": "secondNotes" }, "bindings": { "enabled": ["if", { "state": "secondDone" }, false, true] } }
+                  ] }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      { "id": "footer", "type": "text", "text": "Changes are kept for this session." }
+    ]
+  }
+}

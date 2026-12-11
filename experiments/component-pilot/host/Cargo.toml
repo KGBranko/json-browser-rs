@@ -1,0 +1,25 @@
+[package]
+name = "json-browser-component-pilot-host"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[workspace]
+
+[dependencies]
+anyhow = "1"
+json-browser-protocol = { path = "../../../crates/protocol" }
+json-browser-engine = { path = "../../../crates/engine" }
+sha2 = "0.10"
+json-browser-ex2-host = { path = "../../ex2/host" }
+json-browser-ex4-host = { path = "../../ex4/host" }
+serde_json = "1"
+wasmtime = { version = "=49.0.3", default-features = false, features = ["std", "runtime", "cranelift", "component-model", "anyhow"] }
+wit-component = "=0.262.0"
+
+[dev-dependencies]
+wat = "=1.262.0"
+
+[lints.rust]
+unsafe_code = "deny"

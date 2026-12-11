@@ -1,0 +1,48 @@
+{
+  "hostBefore": "688270E0EE1F65F28EE68C51904699A65EF35BF765B36397084C184BD019E9AE",
+  "hostAfter": "688270E0EE1F65F28EE68C51904699A65EF35BF765B36397084C184BD019E9AE",
+  "hostUnchanged": true,
+  "commands": [
+    {
+      "executable": "C:\\projects\\json-browser\\.tools\\ex5\\wasi-sdk-34.0-x86_64-windows\\bin\\clang.exe",
+      "arguments": [
+        "--version"
+      ],
+      "output": [
+        "clang version 23.1.0-rc3 (https://github.com/llvm/llvm-project 895aa2c896ada719451be2e3673c83da8ddf1141)",
+        "Target: wasm32-unknown-wasip1",
+        "Thread model: posix",
+        "InstalledDir: C:\\projects\\json-browser\\.tools\\ex5\\wasi-sdk-34.0-x86_64-windows\\bin",
+        "Configuration file: C:\\projects\\json-browser\\.tools\\ex5\\wasi-sdk-34.0-x86_64-windows\\bin\\clang.cfg"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "C:\\projects\\json-browser\\.tools\\ex5\\wit-bindgen\\wit-bindgen-0.63.0-x86_64-windows\\wit-bindgen.exe",
+      "arguments": [
+        "--version"
+      ],
+      "output": [
+        "wit-bindgen-cli 0.63.0 (29e039341 2026-10-14)"
+      ],
+      "exitCode": 0
+    },
+    {
+      "executable": "C:\\projects\\json-browser\\.tools\\ex5\\wit-bindgen\\wit-bindgen-0.63.0-x86_64-windows\\wit-bindgen.exe",
+      "arguments": [
+        "c",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\wit",
+        "--world",
+        "task-summary",
+        "--out-dir",
+        "C:\\projects\\json-browser\\target\\ex5b-author\\generated"
+      ],
+      "output": [
+        "Generating \"C:\\\\projects\\\\json-browser\\\\target\\\\ex5b-author\\\\generated\\\\task_summary.c\"",
+        "Generating \"C:\\\\projects\\\\json-browser\\\\target\\\\ex5b-author\\\\generated\\\\task_summary.h\"",
+        "Generating \"C:\\\\projects\\\\json-browser\\\\target\\\\ex5b-author\\\\generated\\\\task_summary_component_type.o\""
+      ],
+      "exitCode": 0
+    }
+  ]
+}

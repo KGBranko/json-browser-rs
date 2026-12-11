@@ -1,0 +1,13 @@
+package json-browser:ex2@0.2.0;
+
+interface composition {
+    // A bounded subtree in the existing JSON node grammar, with ex2emit buttons.
+    // Property slots: label:string, completed:bool. No host imports.
+    describe: func() -> string;
+    // Explicit activation only: a request, never a direct application write.
+    request-completion: func(completed: bool) -> bool;
+}
+
+world task-status {
+    export composition;
+}

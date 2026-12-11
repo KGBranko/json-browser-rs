@@ -1,0 +1,4435 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "JSON Browser page (version 1)",
+  "description": "Native JSON Browser page. Run json-browser --validate for page-specific checks.",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "title": {
+      "type": "string"
+    },
+    "root": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/node"
+        }
+      ],
+      "description": "The page's single root node."
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": [
+              "string",
+              "boolean",
+              "number"
+            ]
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "boolean",
+                  "number"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "collections": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "boolean",
+                "number"
+              ]
+            }
+          },
+          "restoreDefaults": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "fields"
+        ]
+      }
+    },
+    "persist": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "maxItems": 64
+    },
+    "fonts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "maxProperties": 8
+    },
+    "defaultFontFamily": {
+      "type": "string",
+      "minLength": 1
+    },
+    "colors": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^#[0-9A-Fa-f]{6}$"
+      }
+    },
+    "styles": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/style"
+      }
+    },
+    "layouts": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/layout"
+      }
+    },
+    "fragments": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/template.node"
+      },
+      "description": "Define reusable nodes with scalar props and optional child content."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "title",
+    "root"
+  ],
+  "definitions": {
+    "prop": {
+      "type": "object",
+      "properties": {
+        "$prop": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Read this named scalar input from the fragment use."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "$prop"
+      ]
+    },
+    "childSlot": {
+      "type": "object",
+      "properties": {
+        "$children": {
+          "const": true,
+          "description": "Insert the caller's child nodes here, in order."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "$children"
+      ]
+    },
+    "binding": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "item"
+          ]
+        }
+      ]
+    },
+    "expression": {
+      "anyOf": [
+        {
+          "type": [
+            "string",
+            "boolean",
+            "number"
+          ]
+        },
+        {
+          "$ref": "#/definitions/binding"
+        },
+        {
+          "type": "array",
+          "items": [
+            {
+              "const": "eq"
+            },
+            {
+              "$ref": "#/definitions/expression"
+            },
+            {
+              "$ref": "#/definitions/expression"
+            }
+          ],
+          "minItems": 3,
+          "additionalItems": false
+        },
+        {
+          "type": "array",
+          "items": [
+            {
+              "const": "nonblank"
+            },
+            {
+              "$ref": "#/definitions/expression"
+            }
+          ],
+          "minItems": 2,
+          "additionalItems": false,
+          "description": "True when the string contains a character other than whitespace."
+        },
+        {
+          "type": "array",
+          "items": [
+            {
+              "const": "if"
+            },
+            {
+              "$ref": "#/definitions/expression"
+            },
+            {
+              "$ref": "#/definitions/expression"
+            },
+            {
+              "$ref": "#/definitions/expression"
+            }
+          ],
+          "minItems": 4,
+          "additionalItems": false
+        },
+        {
+          "type": "array",
+          "items": [
+            {
+              "const": "count"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ],
+          "minItems": 2,
+          "additionalItems": false
+        },
+        {
+          "type": "array",
+          "items": [
+            {
+              "const": "any"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ],
+          "minItems": 2,
+          "additionalItems": false,
+          "description": "True if the collection contains a row, optionally with the named boolean field set."
+        },
+        {
+          "type": "array",
+          "items": [
+            {
+              "const": "has"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "$ref": "#/definitions/expression"
+            }
+          ],
+          "minItems": 3,
+          "additionalItems": false
+        },
+        {
+          "type": "array",
+          "items": [
+            {
+              "const": "concat"
+            }
+          ],
+          "minItems": 1,
+          "additionalItems": {
+            "$ref": "#/definitions/expression"
+          }
+        }
+      ]
+    },
+    "bindings": {
+      "type": "object",
+      "properties": {
+        "visible": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/expression"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enabled": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/expression"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "color": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/expression"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "background": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/expression"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "fontSizeRange": {
+      "type": "object",
+      "properties": {
+        "upTo": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "min": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "viewportPercent": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max",
+        "viewportPercent"
+      ]
+    },
+    "style": {
+      "type": "object",
+      "properties": {
+        "fontSize": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "fontWeight": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fontFamily": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lineHeight": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "letterSpacing": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "em": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "em"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fluidFontSize": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/fontSizeRange"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/fontSizeRange"
+              },
+              "minItems": 1,
+              "maxItems": 16
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "color": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "background": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "layout": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "enum": [
+            "column",
+            "row",
+            "grid"
+          ]
+        },
+        "gap": {
+          "type": "number",
+          "minimum": 0
+        },
+        "padding": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxWidth": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Cap the content width in logical pixels."
+        },
+        "columns": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 1,
+              "maxItems": 16
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stackAt": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Stack grid columns at or below this viewport width."
+        },
+        "alignItems": {
+          "anyOf": [
+            {
+              "enum": [
+                "top",
+                "center",
+                "bottom"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "keepTogether": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "inlineLink": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Jump to a heading ID in this page."
+        },
+        "href": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Open another JSON document in JSON Browser."
+        },
+        "external": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Open a website, email address, PDF or calendar file in its system app."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "target"
+          ]
+        },
+        {
+          "required": [
+            "href"
+          ]
+        },
+        {
+          "required": [
+            "external"
+          ]
+        }
+      ],
+      "allOf": [
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "target",
+                  "href"
+                ]
+              },
+              {
+                "required": [
+                  "target",
+                  "external"
+                ]
+              },
+              {
+                "required": [
+                  "href",
+                  "external"
+                ]
+              }
+            ]
+          },
+          "errorMessage": "Choose one link destination: target, href or external."
+        }
+      ]
+    },
+    "node": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "text"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/style"
+            },
+            "styleRef": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/bindings"
+            },
+            "text": {
+              "$ref": "#/definitions/expression"
+            },
+            "headingLevel": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "text"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "container"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/style"
+            },
+            "styleRef": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/bindings"
+            },
+            "layout": {
+              "$ref": "#/definitions/layout"
+            },
+            "layoutRef": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Use a named layout from this page."
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/node"
+              }
+            },
+            "headingLevel": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6
+            },
+            "label": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "children"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "paragraph"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/style"
+            },
+            "styleRef": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/bindings"
+            },
+            "runs": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/definitions/inlineLink"
+                  }
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "runs"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "link"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/style"
+            },
+            "styleRef": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/bindings"
+            },
+            "text": {
+              "$ref": "#/definitions/expression"
+            },
+            "target": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Jump to a heading ID in this page."
+            },
+            "href": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Open another JSON document in JSON Browser."
+            },
+            "external": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Open a website, email address, PDF or calendar file in its system app."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "text"
+          ],
+          "anyOf": [
+            {
+              "required": [
+                "target"
+              ]
+            },
+            {
+              "required": [
+                "href"
+              ]
+            },
+            {
+              "required": [
+                "external"
+              ]
+            }
+          ],
+          "allOf": [
+            {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "target",
+                      "href"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "target",
+                      "external"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "href",
+                      "external"
+                    ]
+                  }
+                ]
+              },
+              "errorMessage": "Choose one link destination: target, href or external."
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "link"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/style"
+            },
+            "styleRef": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/bindings"
+            },
+            "label": {
+              "type": "string"
+            },
+            "layout": {
+              "$ref": "#/definitions/layout"
+            },
+            "layoutRef": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Use a named layout from this page."
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/node"
+              },
+              "minItems": 1
+            },
+            "target": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Jump to a heading ID in this page."
+            },
+            "href": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Open another JSON document in JSON Browser."
+            },
+            "external": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Open a website, email address, PDF or calendar file in its system app."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "label",
+            "children"
+          ],
+          "anyOf": [
+            {
+              "required": [
+                "target"
+              ]
+            },
+            {
+              "required": [
+                "href"
+              ]
+            },
+            {
+              "required": [
+                "external"
+              ]
+            }
+          ],
+          "allOf": [
+            {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "target",
+                      "href"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "target",
+                      "external"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "href",
+                      "external"
+                    ]
+                  }
+                ]
+              },
+              "errorMessage": "Choose one link destination: target, href or external."
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "button"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/style"
+            },
+            "styleRef": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/bindings"
+            },
+            "text": {
+              "$ref": "#/definitions/expression"
+            },
+            "onClick": {
+              "$ref": "#/definitions/action"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "text",
+            "onClick"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "disclosure"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/style"
+            },
+            "styleRef": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/bindings"
+            },
+            "summary": {
+              "type": "string"
+            },
+            "open": {
+              "type": "boolean"
+            },
+            "layout": {
+              "$ref": "#/definitions/layout"
+            },
+            "layoutRef": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Use a named layout from this page."
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/node"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "summary",
+            "children"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "repeat"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/style"
+            },
+            "styleRef": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/bindings"
+            },
+            "collection": {
+              "type": "string",
+              "minLength": 1
+            },
+            "template": {
+              "$ref": "#/definitions/node"
+            },
+            "layout": {
+              "$ref": "#/definitions/layout"
+            },
+            "layoutRef": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Use a named layout from this page."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "collection",
+            "template"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "input",
+                "number",
+                "textarea"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/style"
+            },
+            "styleRef": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/bindings"
+            },
+            "label": {
+              "type": "string"
+            },
+            "value": {
+              "$ref": "#/definitions/binding"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "checkbox"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/style"
+            },
+            "styleRef": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/bindings"
+            },
+            "label": {
+              "type": "string"
+            },
+            "value": {
+              "$ref": "#/definitions/binding"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "label",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "select"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/style"
+            },
+            "styleRef": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/bindings"
+            },
+            "label": {
+              "type": "string"
+            },
+            "value": {
+              "$ref": "#/definitions/binding"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "value",
+                  "label"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 64
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "label",
+            "value",
+            "options"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "image"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/style"
+            },
+            "styleRef": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/bindings"
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 16384
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 16384
+            },
+            "alt": {
+              "type": "string"
+            },
+            "responsive": {
+              "type": "boolean"
+            },
+            "fit": {
+              "enum": [
+                "contain",
+                "cover"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "source",
+            "width",
+            "height"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "fragment"
+            },
+            "use": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Name of a fragment defined on this page."
+            },
+            "props": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "boolean",
+                  "number"
+                ]
+              },
+              "description": "Supply the named scalar inputs used by the fragment's $prop placeholders."
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/node"
+              },
+              "description": "Supply the nodes to insert at the fragment's $children slot."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "use"
+          ]
+        }
+      ]
+    },
+    "action": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "resetpersisted",
+                "duplicateitem",
+                "removeitem"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "focus",
+                "remove"
+              ]
+            },
+            "target": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "target"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "navigate",
+                "toggle",
+                "toggleitem",
+                "resetitem"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "path"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "copytext"
+              ]
+            },
+            "text": {
+              "$ref": "#/definitions/expression"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "text"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "alert"
+              ]
+            },
+            "message": {
+              "$ref": "#/definitions/expression"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "message"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "confirm"
+              ]
+            },
+            "message": {
+              "$ref": "#/definitions/expression"
+            },
+            "then": {
+              "$ref": "#/definitions/action"
+            },
+            "previewLabel": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "message",
+            "then"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "set",
+                "setitem"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "$ref": "#/definitions/expression"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "path",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "setmany"
+              ]
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/definitions/expression"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "values"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "add",
+                "additem"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "path",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "moveitem"
+              ]
+            },
+            "direction": {
+              "enum": [
+                "up",
+                "down"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "direction"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "sortitems"
+              ]
+            },
+            "collection": {
+              "type": "string",
+              "minLength": 1
+            },
+            "field": {
+              "type": "string",
+              "minLength": 1
+            },
+            "order": {
+              "enum": [
+                "ascending",
+                "descending"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "collection",
+            "field"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "setall",
+                "removeby"
+              ]
+            },
+            "collection": {
+              "type": "string",
+              "minLength": 1
+            },
+            "field": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "$ref": "#/definitions/expression"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "collection",
+            "field",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "insert"
+              ]
+            },
+            "collection": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/definitions/expression"
+              }
+            },
+            "resetState": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true,
+              "description": "Restore these scalar state keys to their page defaults after a successful insert."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "collection",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "append"
+              ]
+            },
+            "parent": {
+              "type": "string",
+              "minLength": 1
+            },
+            "node": {
+              "$ref": "#/definitions/node"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "parent",
+            "node"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "request"
+              ]
+            },
+            "method": {
+              "enum": [
+                "GET",
+                "POST"
+              ]
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1
+            },
+            "response": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "loading": {
+              "type": "string",
+              "minLength": 1
+            },
+            "error": {
+              "type": "string",
+              "minLength": 1
+            },
+            "body": {}
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "method",
+            "url",
+            "response",
+            "loading",
+            "error"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "ex1calculate"
+              ]
+            },
+            "module": {
+              "type": "string",
+              "minLength": 1
+            },
+            "inputs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/expression"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "output": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "module",
+            "inputs",
+            "output"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "ex2emit"
+              ]
+            },
+            "event": {
+              "const": "toggle-completed"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "event"
+          ]
+        }
+      ]
+    },
+    "template.dynamicNode": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "#/definitions/prop"
+        }
+      }
+    },
+    "template.binding": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "item": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "item"
+          ]
+        }
+      ]
+    },
+    "template.expression": {
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "type": [
+                "string",
+                "boolean",
+                "number"
+              ]
+            },
+            {
+              "$ref": "#/definitions/prop"
+            }
+          ]
+        },
+        {
+          "$ref": "#/definitions/template.binding"
+        },
+        {
+          "type": "array",
+          "items": [
+            {
+              "anyOf": [
+                {
+                  "const": "eq"
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            {
+              "$ref": "#/definitions/template.expression"
+            },
+            {
+              "$ref": "#/definitions/template.expression"
+            }
+          ],
+          "minItems": 3,
+          "additionalItems": false
+        },
+        {
+          "type": "array",
+          "items": [
+            {
+              "anyOf": [
+                {
+                  "const": "nonblank"
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            {
+              "$ref": "#/definitions/template.expression"
+            }
+          ],
+          "minItems": 2,
+          "additionalItems": false,
+          "description": "True when the string contains a character other than whitespace."
+        },
+        {
+          "type": "array",
+          "items": [
+            {
+              "anyOf": [
+                {
+                  "const": "if"
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            {
+              "$ref": "#/definitions/template.expression"
+            },
+            {
+              "$ref": "#/definitions/template.expression"
+            },
+            {
+              "$ref": "#/definitions/template.expression"
+            }
+          ],
+          "minItems": 4,
+          "additionalItems": false
+        },
+        {
+          "type": "array",
+          "items": [
+            {
+              "anyOf": [
+                {
+                  "const": "count"
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            }
+          ],
+          "minItems": 2,
+          "additionalItems": false
+        },
+        {
+          "type": "array",
+          "items": [
+            {
+              "anyOf": [
+                {
+                  "const": "any"
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            }
+          ],
+          "minItems": 2,
+          "additionalItems": false,
+          "description": "True if the collection contains a row, optionally with the named boolean field set."
+        },
+        {
+          "type": "array",
+          "items": [
+            {
+              "anyOf": [
+                {
+                  "const": "has"
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            {
+              "$ref": "#/definitions/template.expression"
+            }
+          ],
+          "minItems": 3,
+          "additionalItems": false
+        },
+        {
+          "type": "array",
+          "items": [
+            {
+              "anyOf": [
+                {
+                  "const": "concat"
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            }
+          ],
+          "minItems": 1,
+          "additionalItems": {
+            "$ref": "#/definitions/template.expression"
+          }
+        }
+      ]
+    },
+    "template.bindings": {
+      "type": "object",
+      "properties": {
+        "visible": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/template.expression"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "enabled": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/template.expression"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "color": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/template.expression"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "background": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/template.expression"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "template.fontSizeRange": {
+      "type": "object",
+      "properties": {
+        "upTo": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "min": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "$ref": "#/definitions/prop"
+            }
+          ]
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "$ref": "#/definitions/prop"
+            }
+          ]
+        },
+        "viewportPercent": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "$ref": "#/definitions/prop"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max",
+        "viewportPercent"
+      ]
+    },
+    "template.style": {
+      "type": "object",
+      "properties": {
+        "fontSize": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "$ref": "#/definitions/prop"
+            }
+          ]
+        },
+        "fontWeight": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fontFamily": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lineHeight": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "letterSpacing": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "em": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "$ref": "#/definitions/prop"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "em"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fluidFontSize": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/template.fontSizeRange"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/template.fontSizeRange"
+              },
+              "minItems": 1,
+              "maxItems": 16
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "color": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "background": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "template.layout": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "anyOf": [
+            {
+              "enum": [
+                "column",
+                "row",
+                "grid"
+              ]
+            },
+            {
+              "$ref": "#/definitions/prop"
+            }
+          ]
+        },
+        "gap": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "$ref": "#/definitions/prop"
+            }
+          ]
+        },
+        "padding": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "$ref": "#/definitions/prop"
+            }
+          ]
+        },
+        "maxWidth": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Cap the content width in logical pixels."
+        },
+        "columns": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "$ref": "#/definitions/prop"
+                  }
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 16
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stackAt": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Stack grid columns at or below this viewport width."
+        },
+        "alignItems": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "enum": [
+                    "top",
+                    "center",
+                    "bottom"
+                  ]
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "keepTogether": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "$ref": "#/definitions/prop"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "template.inlineLink": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/definitions/prop"
+            }
+          ]
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "$ref": "#/definitions/prop"
+            }
+          ],
+          "description": "Jump to a heading ID in this page."
+        },
+        "href": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "$ref": "#/definitions/prop"
+            }
+          ],
+          "description": "Open another JSON document in JSON Browser."
+        },
+        "external": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "$ref": "#/definitions/prop"
+            }
+          ],
+          "description": "Open a website, email address, PDF or calendar file in its system app."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "target"
+          ]
+        },
+        {
+          "required": [
+            "href"
+          ]
+        },
+        {
+          "required": [
+            "external"
+          ]
+        }
+      ],
+      "allOf": [
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "target",
+                  "href"
+                ]
+              },
+              {
+                "required": [
+                  "target",
+                  "external"
+                ]
+              },
+              {
+                "required": [
+                  "href",
+                  "external"
+                ]
+              }
+            ]
+          },
+          "errorMessage": "Choose one link destination: target, href or external."
+        }
+      ]
+    },
+    "template.node": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "text"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "$ref": "#/definitions/prop"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/template.style"
+            },
+            "styleRef": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ],
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/template.bindings"
+            },
+            "text": {
+              "$ref": "#/definitions/template.expression"
+            },
+            "headingLevel": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 6
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "text"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "container"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "$ref": "#/definitions/prop"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/template.style"
+            },
+            "styleRef": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ],
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/template.bindings"
+            },
+            "layout": {
+              "$ref": "#/definitions/template.layout"
+            },
+            "layoutRef": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ],
+              "description": "Use a named layout from this page."
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "$ref": "#/definitions/template.node"
+                      },
+                      {
+                        "$ref": "#/definitions/template.dynamicNode"
+                      }
+                    ]
+                  },
+                  {
+                    "$ref": "#/definitions/childSlot"
+                  }
+                ]
+              }
+            },
+            "headingLevel": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 6
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "label": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "children"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "paragraph"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "$ref": "#/definitions/prop"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/template.style"
+            },
+            "styleRef": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ],
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/template.bindings"
+            },
+            "runs": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "$ref": "#/definitions/prop"
+                      }
+                    ]
+                  },
+                  {
+                    "$ref": "#/definitions/template.inlineLink"
+                  }
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "runs"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "link"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "$ref": "#/definitions/prop"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/template.style"
+            },
+            "styleRef": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ],
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/template.bindings"
+            },
+            "text": {
+              "$ref": "#/definitions/template.expression"
+            },
+            "target": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ],
+              "description": "Jump to a heading ID in this page."
+            },
+            "href": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ],
+              "description": "Open another JSON document in JSON Browser."
+            },
+            "external": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ],
+              "description": "Open a website, email address, PDF or calendar file in its system app."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "text"
+          ],
+          "anyOf": [
+            {
+              "required": [
+                "target"
+              ]
+            },
+            {
+              "required": [
+                "href"
+              ]
+            },
+            {
+              "required": [
+                "external"
+              ]
+            }
+          ],
+          "allOf": [
+            {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "target",
+                      "href"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "target",
+                      "external"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "href",
+                      "external"
+                    ]
+                  }
+                ]
+              },
+              "errorMessage": "Choose one link destination: target, href or external."
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "link"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "$ref": "#/definitions/prop"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/template.style"
+            },
+            "styleRef": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ],
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/template.bindings"
+            },
+            "label": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "layout": {
+              "$ref": "#/definitions/template.layout"
+            },
+            "layoutRef": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ],
+              "description": "Use a named layout from this page."
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "$ref": "#/definitions/template.node"
+                      },
+                      {
+                        "$ref": "#/definitions/template.dynamicNode"
+                      }
+                    ]
+                  },
+                  {
+                    "$ref": "#/definitions/childSlot"
+                  }
+                ]
+              },
+              "minItems": 1
+            },
+            "target": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ],
+              "description": "Jump to a heading ID in this page."
+            },
+            "href": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ],
+              "description": "Open another JSON document in JSON Browser."
+            },
+            "external": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ],
+              "description": "Open a website, email address, PDF or calendar file in its system app."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "label",
+            "children"
+          ],
+          "anyOf": [
+            {
+              "required": [
+                "target"
+              ]
+            },
+            {
+              "required": [
+                "href"
+              ]
+            },
+            {
+              "required": [
+                "external"
+              ]
+            }
+          ],
+          "allOf": [
+            {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "target",
+                      "href"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "target",
+                      "external"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "href",
+                      "external"
+                    ]
+                  }
+                ]
+              },
+              "errorMessage": "Choose one link destination: target, href or external."
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "button"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "$ref": "#/definitions/prop"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/template.style"
+            },
+            "styleRef": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ],
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/template.bindings"
+            },
+            "text": {
+              "$ref": "#/definitions/template.expression"
+            },
+            "onClick": {
+              "$ref": "#/definitions/template.action"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "text",
+            "onClick"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "disclosure"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "$ref": "#/definitions/prop"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/template.style"
+            },
+            "styleRef": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ],
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/template.bindings"
+            },
+            "summary": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "open": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "layout": {
+              "$ref": "#/definitions/template.layout"
+            },
+            "layoutRef": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ],
+              "description": "Use a named layout from this page."
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "$ref": "#/definitions/template.node"
+                      },
+                      {
+                        "$ref": "#/definitions/template.dynamicNode"
+                      }
+                    ]
+                  },
+                  {
+                    "$ref": "#/definitions/childSlot"
+                  }
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "summary",
+            "children"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "repeat"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "$ref": "#/definitions/prop"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/template.style"
+            },
+            "styleRef": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ],
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/template.bindings"
+            },
+            "collection": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "template": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/template.node"
+                },
+                {
+                  "$ref": "#/definitions/template.dynamicNode"
+                }
+              ]
+            },
+            "layout": {
+              "$ref": "#/definitions/template.layout"
+            },
+            "layoutRef": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ],
+              "description": "Use a named layout from this page."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "collection",
+            "template"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "input",
+                "number",
+                "textarea"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "$ref": "#/definitions/prop"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/template.style"
+            },
+            "styleRef": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ],
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/template.bindings"
+            },
+            "label": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "value": {
+              "$ref": "#/definitions/template.binding"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "checkbox"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "$ref": "#/definitions/prop"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/template.style"
+            },
+            "styleRef": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ],
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/template.bindings"
+            },
+            "label": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "value": {
+              "$ref": "#/definitions/template.binding"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "label",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "select"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "$ref": "#/definitions/prop"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/template.style"
+            },
+            "styleRef": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ],
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/template.bindings"
+            },
+            "label": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "value": {
+              "$ref": "#/definitions/template.binding"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "$ref": "#/definitions/prop"
+                      }
+                    ]
+                  },
+                  "label": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "$ref": "#/definitions/prop"
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "value",
+                  "label"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 64
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "label",
+            "value",
+            "options"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "image"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "$ref": "#/definitions/prop"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "$ref": "#/definitions/template.style"
+            },
+            "styleRef": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ],
+              "description": "Use a named style from this page."
+            },
+            "bindings": {
+              "$ref": "#/definitions/template.bindings"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "width": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 16384
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "height": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 16384
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "alt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "responsive": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "fit": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "contain",
+                    "cover"
+                  ]
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "source",
+            "width",
+            "height"
+          ]
+        }
+      ]
+    },
+    "template.action": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "resetpersisted",
+                "duplicateitem",
+                "removeitem"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "focus",
+                "remove"
+              ]
+            },
+            "target": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "target"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "navigate",
+                "toggle",
+                "toggleitem",
+                "resetitem"
+              ]
+            },
+            "path": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "path"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "copytext"
+              ]
+            },
+            "text": {
+              "$ref": "#/definitions/template.expression"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "text"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "alert"
+              ]
+            },
+            "message": {
+              "$ref": "#/definitions/template.expression"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "message"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "confirm"
+              ]
+            },
+            "message": {
+              "$ref": "#/definitions/template.expression"
+            },
+            "then": {
+              "$ref": "#/definitions/template.action"
+            },
+            "previewLabel": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "$ref": "#/definitions/prop"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "message",
+            "then"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "set",
+                "setitem"
+              ]
+            },
+            "path": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "value": {
+              "$ref": "#/definitions/template.expression"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "path",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "setmany"
+              ]
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/definitions/template.expression"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "values"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "add",
+                "additem"
+              ]
+            },
+            "path": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "path",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "moveitem"
+              ]
+            },
+            "direction": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "up",
+                    "down"
+                  ]
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "direction"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "sortitems"
+              ]
+            },
+            "collection": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "field": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "order": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "ascending",
+                    "descending"
+                  ]
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "collection",
+            "field"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "setall",
+                "removeby"
+              ]
+            },
+            "collection": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "field": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "value": {
+              "$ref": "#/definitions/template.expression"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "collection",
+            "field",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "insert"
+              ]
+            },
+            "collection": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "value": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/definitions/template.expression"
+              }
+            },
+            "resetState": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "$ref": "#/definitions/prop"
+                  }
+                ]
+              },
+              "uniqueItems": true,
+              "description": "Restore these scalar state keys to their page defaults after a successful insert."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "collection",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "append"
+              ]
+            },
+            "parent": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "node": {
+              "anyOf": [
+                {
+                  "$ref": "#/definitions/template.node"
+                },
+                {
+                  "$ref": "#/definitions/template.dynamicNode"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "parent",
+            "node"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "request"
+              ]
+            },
+            "method": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "GET",
+                    "POST"
+                  ]
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "response": {
+              "type": "object",
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "$ref": "#/definitions/prop"
+                  }
+                ]
+              }
+            },
+            "loading": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "error": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "body": {}
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "method",
+            "url",
+            "response",
+            "loading",
+            "error"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "ex1calculate"
+              ]
+            },
+            "module": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            },
+            "inputs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/template.expression"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "output": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "module",
+            "inputs",
+            "output"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "ex2emit"
+              ]
+            },
+            "event": {
+              "anyOf": [
+                {
+                  "const": "toggle-completed"
+                },
+                {
+                  "$ref": "#/definitions/prop"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "event"
+          ]
+        },
+        {
+          "type": "object",
+          "required": [
+            "action"
+          ],
+          "properties": {
+            "action": {
+              "$ref": "#/definitions/prop"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

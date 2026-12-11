@@ -1,0 +1,4 @@
+{"version":1,"title":"EX2 component help","root":{"type":"container","layout":{"gap":12,"padding":20},"children":[
+  {"type":"text","text":"EX2 help","style":{"fontSize":24}},
+  {"type":"text","text":"Successful navigation revoked the local component grant. Back opens the ordinary host document without a mounted guest. Restart with --ex2-local to authorize a new session."}
+]}}

@@ -1,0 +1,13 @@
+package json-browser:ex1@0.1.0;
+
+interface calculation {
+    enum calculation-error {
+        invalid-counts,
+    }
+
+    summarize: func(total: u32, completed: u32) -> result<string, calculation-error>;
+}
+
+world task-summary {
+    export calculation;
+}

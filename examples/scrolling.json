@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "title": "JSON Browser — Viewport scrolling",
+  "state": { "count": 0, "copy": "Short" },
+  "root": {
+    "id": "app", "type": "container",
+    "layout": { "gap": 16, "padding": 24 },
+    "children": [
+      { "id": "top-button", "type": "button", "text": "Increase at the top", "onClick": { "action": "add", "path": "count", "value": 1 } },
+      { "id": "counter", "type": "text", "text": ["concat", "Count: ", { "state": "count" }] },
+      { "type": "text", "text": "Vertical viewport scrolling", "style": { "fontSize": 30 } },
+      { "type": "text", "text": "Use the scrollbar, mouse wheel, trackpad or PageUp/PageDown to move through this local JSON document. Home/End jump to its boundaries when no editor or select owns those keys. Scrolling changes presentation only: state, bindings and node identities stay intact." },
+      { "type": "text", "text": "Resize the window to see paragraphs reflow and the scroll range adjust. Content stays in document coordinates; the viewport moves over it." },
+      { "type": "text", "text": "Buttons below the fold use the same native actions as the controls at the top. Hover and hit testing follow the scroll offset, including at different display scales." },
+      { "id": "bottom-button", "type": "button", "text": "Increase after scrolling", "onClick": { "action": "add", "path": "count", "value": 1 } },
+      {
+        "id": "tail", "type": "container", "layout": { "gap": 16, "padding": 14 },
+        "style": { "background": "#E9EEF9" },
+        "children": [
+          { "type": "text", "text": "This removable section makes the document longer. Scroll to the bottom, then remove it to check that the viewport clamps to the remaining content." },
+          { "type": "text", "text": "No nested scroll regions or animations are involved. The renderer still paints complete frames, while wheel events avoid expression evaluation, text shaping and layout." },
+          { "type": "text", "text": "The scrollbar stays outside document controls. Drag its thumb or click the track to move a page; scrolling leaves application state and existing node identities intact." },
+          { "id": "remove-tail", "type": "button", "text": "Remove this section", "onClick": { "action": "remove", "target": "tail" } }
+        ]
+      }
+    ]
+  }
+}

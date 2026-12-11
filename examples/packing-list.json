@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "title": "Packing list",
+  "collections": {
+    "items": { "key": "id", "fields": { "name": "", "quantity": 1, "packed": false } }
+  },
+  "state": {
+    "draft": "", "quantity": 1,
+    "items": [
+      { "id": "water", "name": "Water bottle", "quantity": 2, "packed": false },
+      { "id": "map", "name": "Map", "quantity": 1, "packed": false }
+    ]
+  },
+  "root": {
+    "type": "container", "layout": { "padding": 18, "gap": 8 },
+    "children": [
+      { "type": "text", "text": "Packing list", "style": { "fontSize": 26 } },
+      { "type": "text", "text": ["concat", "Packed: ", ["count", "items", "packed"], " / ", ["count", "items"]] },
+      { "type": "text", "text": "New item" },
+      { "type": "input", "id": "draft", "label": "New item", "value": { "state": "draft" } },
+      { "type": "text", "text": "Quantity to add" },
+      { "type": "number", "id": "quantity", "label": "New quantity", "value": { "state": "quantity" } },
+      { "type": "container", "layout": { "direction": "row", "gap": 6 }, "children": [
+        { "type": "button", "text": "Add item", "bindings": { "enabled": ["if", ["eq", { "state": "draft" }, ""], false, true] }, "onClick": { "action": "insert", "collection": "items", "value": { "name": { "state": "draft" }, "quantity": { "state": "quantity" } } } },
+        { "type": "button", "id": "reset-form", "text": "Clear entry", "onClick": { "action": "setmany", "values": { "draft": "", "quantity": 1 } } }
+      ] },
+      { "type": "container", "layout": { "direction": "row", "gap": 6 }, "children": [
+        { "type": "button", "id": "sort", "text": "Sort by name", "onClick": { "action": "sortitems", "collection": "items", "field": "name" } },
+        { "type": "button", "id": "pack-all", "text": "Pack all", "onClick": { "action": "setall", "collection": "items", "field": "packed", "value": true } },
+        { "type": "button", "id": "remove-packed", "text": "Remove packed", "onClick": {
+          "action": "confirm", "message": "Remove packed items?", "previewLabel": "name",
+          "then": { "action": "removeby", "collection": "items", "field": "packed", "value": true }
+        } }
+      ] },
+      { "type": "repeat", "id": "items", "collection": "items", "layout": { "gap": 8 }, "template": {
+        "type": "container", "layout": { "padding": 10, "gap": 6 }, "style": { "background": "#EDF1F8" },
+        "children": [
+          { "type": "input", "id": "name", "label": "Item name", "value": { "item": "name" } },
+          { "type": "checkbox", "id": "packed", "label": "Packed", "value": { "item": "packed" } },
+          { "type": "text", "id": "count", "text": ["concat", "Quantity: ", { "item": "quantity" }] },
+          { "type": "container", "layout": { "direction": "row", "gap": 6 }, "children": [
+            { "type": "button", "id": "more", "text": "Add one", "onClick": { "action": "additem", "path": "quantity", "value": 1 } },
+            { "type": "button", "id": "reset", "text": "Reset quantity", "onClick": { "action": "resetitem", "path": "quantity" } },
+            { "type": "button", "id": "rename", "text": "Rename", "onClick": { "action": "focus", "target": "name" } },
+            { "type": "button", "id": "copy", "text": "Copy item", "onClick": { "action": "copytext", "text": ["concat", { "item": "quantity" }, " × ", { "item": "name" }] } }
+          ] },
+          { "type": "container", "layout": { "direction": "row", "gap": 6 }, "children": [
+            { "type": "button", "id": "duplicate", "text": "Duplicate", "onClick": { "action": "duplicateitem" } },
+            { "type": "button", "id": "up", "text": "Move up", "onClick": { "action": "moveitem", "direction": "up" } },
+            { "type": "button", "id": "down", "text": "Move down", "onClick": { "action": "moveitem", "direction": "down" } }
+          ] }
+        ]
+      } }
+    ]
+  }
+}

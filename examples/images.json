@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "title": "M10 — Native images",
+  "state": {"count": 0},
+  "root": {
+    "type": "container",
+    "layout": {"padding": 20, "gap": 12},
+    "children": [
+      {"type": "text", "text": "Static native images", "style": {"fontSize": 26}},
+      {"type": "image", "source": "assets/task-icon.png", "width": 32, "height": 32},
+      {"type": "text", "text": "Contain and cover: one source, one decode"},
+      {"type": "container", "layout": {"direction": "row", "gap": 16}, "children": [
+        {"type": "image", "source": "assets/task-board.png", "width": 180, "height": 100, "style": {"background": "#F0F2F8"}},
+        {"type": "image", "source": "assets/task-board.png", "width": 180, "height": 100, "fit": "cover"}
+      ]},
+      {"type": "button", "text": ["concat", "Counter: ", {"state": "count"}], "onClick": {"action": "add", "path": "count", "value": 1}},
+      {"type": "text", "text": "Missing, oversized and animated: stable placeholders"},
+      {"type": "container", "layout": {"direction": "row", "gap": 16}, "children": [
+        {"type": "image", "source": "assets/missing.png", "width": 80, "height": 40},
+        {"type": "image", "source": "assets/oversized.png", "width": 80, "height": 40},
+        {"type": "image", "source": "assets/animated.png", "width": 80, "height": 40}
+      ]}
+    ]
+  }
+}

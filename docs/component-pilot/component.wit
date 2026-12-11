@@ -1,0 +1,32 @@
+package json-browser:component-pilot@0.1.0;
+
+// Experimental P1.8 interface, implemented by the optional component-pilot host.
+interface component {
+    variant scalar {
+        text(string),
+        flag(bool),
+        unsigned(u32),
+    }
+
+    record property {
+        name: string,
+        value: scalar,
+    }
+
+    record emission {
+        event: string,
+        value: scalar,
+    }
+
+    // Strict descriptor JSON: property/event declarations and immutable topology.
+    describe: func() -> result<string, string>;
+    // Strict presentation JSON for the complete supplied property snapshot.
+    present: func(properties: list<property>) -> result<string, string>;
+    // A host-confirmed native button activation, identified by local source ID.
+    activate: func(properties: list<property>, source: string)
+        -> result<option<emission>, string>;
+}
+
+world widget {
+    export component;
+}

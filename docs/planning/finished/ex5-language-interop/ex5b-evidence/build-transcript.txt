@@ -1,0 +1,60 @@
+hostBefore=688270E0EE1F65F28EE68C51904699A65EF35BF765B36397084C184BD019E9AE
+& "C:\\projects\\json-browser\\.tools\\ex5\\wasi-sdk-34.0-x86_64-windows\\bin\\clang.exe" ["--version"]
+clang version 23.1.0-rc3 (https://github.com/llvm/llvm-project 895aa2c896ada719451be2e3673c83da8ddf1141)
+Target: wasm32-unknown-wasip1
+Thread model: posix
+InstalledDir: C:\projects\json-browser\.tools\ex5\wasi-sdk-34.0-x86_64-windows\bin
+Configuration file: C:\projects\json-browser\.tools\ex5\wasi-sdk-34.0-x86_64-windows\bin\clang.cfg
+exit=0
+& "C:\\projects\\json-browser\\.tools\\ex5\\wit-bindgen\\wit-bindgen-0.63.0-x86_64-windows\\wit-bindgen.exe" ["--version"]
+wit-bindgen-cli 0.63.0 (29e039341 2026-10-14)
+exit=0
+& "C:\\projects\\json-browser\\.tools\\ex5\\wit-bindgen\\wit-bindgen-0.63.0-x86_64-windows\\wit-bindgen.exe" ["c","C:\\projects\\json-browser\\target\\ex5b-author\\wit","--world","task-summary","--out-dir","C:\\projects\\json-browser\\target\\ex5b-author\\generated"]
+Generating "C:\\projects\\json-browser\\target\\ex5b-author\\generated\\task_summary.c"
+Generating "C:\\projects\\json-browser\\target\\ex5b-author\\generated\\task_summary.h"
+Generating "C:\\projects\\json-browser\\target\\ex5b-author\\generated\\task_summary_component_type.o"
+exit=0
+hostAfter=688270E0EE1F65F28EE68C51904699A65EF35BF765B36397084C184BD019E9AE
+hostBefore=688270E0EE1F65F28EE68C51904699A65EF35BF765B36397084C184BD019E9AE
+& "C:\\projects\\json-browser\\.tools\\ex5\\wasi-sdk-34.0-x86_64-windows\\bin\\clang.exe" ["--version"]
+clang version 23.1.0-rc3 (https://github.com/llvm/llvm-project 895aa2c896ada719451be2e3673c83da8ddf1141)
+Target: wasm32-unknown-wasip1
+Thread model: posix
+InstalledDir: C:\projects\json-browser\.tools\ex5\wasi-sdk-34.0-x86_64-windows\bin
+Configuration file: C:\projects\json-browser\.tools\ex5\wasi-sdk-34.0-x86_64-windows\bin\clang.cfg
+exit=0
+& "C:\\projects\\json-browser\\.tools\\ex5\\wit-bindgen\\wit-bindgen-0.63.0-x86_64-windows\\wit-bindgen.exe" ["--version"]
+wit-bindgen-cli 0.63.0 (29e039341 2026-10-14)
+exit=0
+& "C:\\projects\\json-browser\\.tools\\ex5\\wit-bindgen\\wit-bindgen-0.63.0-x86_64-windows\\wit-bindgen.exe" ["c","C:\\projects\\json-browser\\target\\ex5b-author\\wit","--world","task-summary","--out-dir","C:\\projects\\json-browser\\target\\ex5b-author\\generated"]
+Generating "C:\\projects\\json-browser\\target\\ex5b-author\\generated\\task_summary.c"
+Generating "C:\\projects\\json-browser\\target\\ex5b-author\\generated\\task_summary.h"
+Generating "C:\\projects\\json-browser\\target\\ex5b-author\\generated\\task_summary_component_type.o"
+exit=0
+& "C:\\projects\\json-browser\\.tools\\ex5\\wasi-sdk-34.0-x86_64-windows\\bin\\clang.exe" ["--target=wasm32-wasip1","-mexec-model=reactor","-std=c11","-O2","-Wall","-Wextra","-Werror","-I","C:\\projects\\json-browser\\target\\ex5b-author\\generated","C:\\projects\\json-browser\\target\\ex5b-author\\summary-a.c","C:\\projects\\json-browser\\target\\ex5b-author\\generated\\task_summary.c","C:\\projects\\json-browser\\target\\ex5b-author\\generated\\task_summary_component_type.o","-o","C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.core.wasm"]
+exit=0
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" ["encode","C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.core.wasm","C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm"]
+encoded_bytes=52400
+exit=0
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" ["inspect","C:\\projects\\json-browser\\target\\ex5b-author\\output\\a.wasm"]
+component_bytes=52400
+imports=0
+export "json-browser:ex1/calculation@0.1.0"
+  member "calculation-error"
+  member "summarize"
+contract=task-summary@0.1.0 (validated without instantiation)
+exit=0
+& "C:\\projects\\json-browser\\.tools\\ex5\\wasi-sdk-34.0-x86_64-windows\\bin\\clang.exe" ["--target=wasm32-wasip1","-mexec-model=reactor","-std=c11","-O2","-Wall","-Wextra","-Werror","-I","C:\\projects\\json-browser\\target\\ex5b-author\\generated","C:\\projects\\json-browser\\target\\ex5b-author\\summary-b.c","C:\\projects\\json-browser\\target\\ex5b-author\\generated\\task_summary.c","C:\\projects\\json-browser\\target\\ex5b-author\\generated\\task_summary_component_type.o","-o","C:\\projects\\json-browser\\target\\ex5b-author\\output\\b.core.wasm"]
+exit=0
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" ["encode","C:\\projects\\json-browser\\target\\ex5b-author\\output\\b.core.wasm","C:\\projects\\json-browser\\target\\ex5b-author\\output\\b.wasm"]
+encoded_bytes=52400
+exit=0
+& "C:\\projects\\json-browser\\target\\ex1-host\\debug\\json-browser-ex1-host.exe" ["inspect","C:\\projects\\json-browser\\target\\ex5b-author\\output\\b.wasm"]
+component_bytes=52400
+imports=0
+export "json-browser:ex1/calculation@0.1.0"
+  member "calculation-error"
+  member "summarize"
+contract=task-summary@0.1.0 (validated without instantiation)
+exit=0
+hostAfter=688270E0EE1F65F28EE68C51904699A65EF35BF765B36397084C184BD019E9AE

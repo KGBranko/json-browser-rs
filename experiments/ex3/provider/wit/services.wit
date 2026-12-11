@@ -1,0 +1,14 @@
+package json-browser:ex3@0.1.0;
+
+interface task-service {
+    summarize: func(total: u32, completed: u32) -> result<string>;
+}
+
+interface provider-admin {
+    marker: func() -> u32;
+}
+
+world provider {
+    export task-service;
+    export provider-admin;
+}

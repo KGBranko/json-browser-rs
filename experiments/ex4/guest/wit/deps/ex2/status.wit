@@ -1,0 +1,6 @@
+package json-browser:ex2@0.2.0;
+
+interface composition {
+    describe: func() -> string;
+    request-completion: func(completed: bool) -> bool;
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "title": "Wrapping buttons regression",
+  "state": { "count": 0, "label": "LongButtonLabelWithoutSpaces" },
+  "root": {
+    "type": "container",
+    "layout": { "gap": 14, "padding": 20 },
+    "children": [
+      { "id": "counter", "type": "text", "text": ["concat", "Count: ", { "state": "count" }] },
+      {
+        "id": "controls", "type": "container",
+        "layout": { "direction": "row", "gap": 12, "padding": 4 },
+        "children": [
+          { "id": "one", "type": "button", "text": "Add one", "onClick": { "action": "add", "path": "count", "value": 1 } },
+          { "id": "long", "type": "button", "text": { "state": "label" }, "onClick": { "action": "add", "path": "count", "value": 2 } },
+          { "id": "three", "type": "button", "text": "Add three", "onClick": { "action": "add", "path": "count", "value": 3 } }
+        ]
+      },
+      { "id": "footer", "type": "text", "text": "Footer follows every row." }
+    ]
+  }
+}

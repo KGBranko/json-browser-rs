@@ -1,0 +1,49 @@
+clang version 23.1.0-rc3 (https://github.com/llvm/llvm-project 895aa2c896ada719451be2e3673c83da8ddf1141)
+Target: wasm32-unknown-wasip1
+Thread model: posix
+InstalledDir: C:\projects\json-browser\.tools\ex5\wasi-sdk-34.0-x86_64-windows\bin
+Configuration file: C:\projects\json-browser\.tools\ex5\wasi-sdk-34.0-x86_64-windows\bin\clang.cfg
+wit-bindgen-cli 0.63.0 (29e039341 2026-10-14)
+Generating "C:\\projects\\json-browser\\target\\ex5b-review\\generated\\task_summary.c"
+Generating "C:\\projects\\json-browser\\target\\ex5b-review\\generated\\task_summary.h"
+Generating "C:\\projects\\json-browser\\target\\ex5b-review\\generated\\task_summary_component_type.o"
+encoded_bytes=52400
+component_bytes=52400
+imports=0
+export "json-browser:ex1/calculation@0.1.0"
+  member "calculation-error"
+  member "summarize"
+contract=task-summary@0.1.0 (validated without instantiation)
+encoded_bytes=52400
+component_bytes=52400
+imports=0
+export "json-browser:ex1/calculation@0.1.0"
+  member "calculation-error"
+  member "summarize"
+contract=task-summary@0.1.0 (validated without instantiation)
+A/0/0 passed=True exit=0
+A/2/1 passed=True exit=0
+A/3/1 passed=True exit=0
+A/4294967295/0 passed=True exit=0
+A/4294967295/4294967294 passed=True exit=0
+A/4294967295/4294967295 passed=True exit=0
+A/1/2 passed=True exit=1
+A/0/1 passed=True exit=1
+A/100-calls passed=True exit=0
+B/0/0 passed=True exit=0
+B/2/1 passed=True exit=0
+B/3/1 passed=True exit=0
+B/4294967295/0 passed=True exit=0
+B/4294967295/4294967294 passed=True exit=0
+B/4294967295/4294967295 passed=True exit=0
+B/1/2 passed=True exit=1
+B/0/1 passed=True exit=1
+B/100-calls passed=True exit=0
+fixture-trap passed=True exit=1
+recovery-after-fixture-trap passed=True exit=0
+fixture-loop passed=True exit=1
+recovery-after-fixture-loop passed=True exit=0
+fixture-memory passed=True exit=1
+recovery-after-fixture-memory passed=True exit=0
+fixture-oversized passed=True exit=1
+recovery-after-fixture-oversized passed=True exit=0
