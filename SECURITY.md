@@ -1,16 +1,11 @@
 # Security reports
 
-The maintainer-selected public reporting route is
-[GitHub private vulnerability reporting](https://github.com/KGBranko/json-browser/security/advisories/new).
-Use it for a suspected vulnerability; do not put exploit details, secrets or
-personal application data in a public issue or pull request.
+Use [GitHub's private vulnerability report form](https://github.com/KGBranko/json-browser-rs/security/advisories/new)
+for suspected vulnerabilities. Do not post exploit details, secrets or
+personal application data in public issues or pull requests.
 
-**Current availability:** This repository is private. GitHub's reporting form
-requires a public repository and is not advertised as active yet. Current
-authorized collaborators should use their existing private channel to the
-repository owner. Before public distribution, the owner must enable private
-vulnerability reporting and check that the link above opens a private report
-form. For general project questions, see the [maintainer contact](README.md#contact).
+If the private form is unavailable, ask the [maintainer](README.md#contact)
+for a private channel. Leave vulnerability details out of that initial message.
 
 Include the affected revision/build, OS, minimal synthetic reproduction,
 expected/actual result and potential impact. Useful reports may concern source

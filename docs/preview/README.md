@@ -134,9 +134,9 @@ installer, updater, tabs or stable SDK. Linux/macOS and production
 deployment are outside this Windows preview. Hosted CI remains deferred.
 
 Project terms are in LICENSE-MIT and LICENSE-APACHE; dependency/runtime texts are
-under `licenses/`, with a package inventory. [Security reporting](../../SECURITY.md)
-retains the current private-repository boundary. This is an internal preview;
-public publication and security-form enablement are separate owner actions.
+under `licenses/`, with a package inventory. See [SECURITY.md](../../SECURITY.md)
+for private reporting instructions. This guide applies to the internal archive.
+The public source preview excludes the prebuilt executable.
 
 [Build reproduction](../BUILD_WINDOWS_PREVIEW.md) describes the contributor-side build.
 Source-only references in the supplied docs link to the recorded GitHub revision

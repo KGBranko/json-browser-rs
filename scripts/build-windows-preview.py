@@ -97,7 +97,7 @@ def dependency_notices(destination, offline):
 
 def rewrite_source_links(stage, revision):
     # Keep shipped links local; source-only references remain explicit GitHub links.
-    source_url = f"https://github.com/KGBranko/json-browser/blob/{revision}/"
+    source_url = f"https://github.com/KGBranko/json-browser-rs/blob/{revision}/"
     targets = {(ROOT / source).resolve(): stage / name for name, source in DOCS.items()}
     for path in stage.rglob("*"):
         relative = path.relative_to(stage).as_posix()

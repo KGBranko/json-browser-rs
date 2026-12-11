@@ -1,6 +1,6 @@
 # First open-source developer preview
 
-**Source candidate, 11 December 2026.** Publish a tagged source revision of JSON Browser that a developer can clone, build and use to write a small native application. The release target is the default Rust workspace with the checked-in lockfile. The existing dual license is MIT OR Apache-2.0. The portable Windows ZIP can follow as a separate deliverable.
+**Source candidate, 11 December 2026.** The [release notes](../../../../RELEASE_NOTES.md) describe the first source preview for `KGBranko/json-browser-rs` and the proposed tag `v0.1.0-preview.1`. The release target is the default Rust workspace with the checked-in lockfile. The existing dual license is MIT OR Apache-2.0. The portable Windows ZIP can follow as a separate deliverable.
 
 ## Minimum usable product
 
@@ -19,7 +19,7 @@ This candidate starts a new history from the default browser at `c1da78e40c762d3
 
 The publication review covered the original 97 commits through that revision, the local baseline tag, and the 29 commits since the first review. The snapshot leaves the original author metadata, two internal design inputs and exact historical test endpoints in the private repository. Earlier identifiers in test records refer to that original history. The [EX5b evidence](../../finished/ex5-language-interop/EX5b-Acceptance.md) retains its original results and limitations. The [reproduction guide](../../../../experiments/ex5/independent-guest/README.md) shows how to override the original checkout paths.
 
-The preview targets the default browser from source. Verify the exact revision in a clean checkout before tagging it. Publication requires an owner decision, a verified [private reporting route](../../../../SECURITY.md) and an anonymous clone of the released tag. Hosted CI remains deferred.
+The default browser at `b154bf70e57ac3a19a01f5abeb85fd16bde90feb` passed the clean checkout and native Windows scenarios below. The release preparation changes documentation and the archive builder's source links. Verify the exact final revision in a clean checkout before tagging it. Publication requires an owner decision, a verified [private reporting route](../../../../SECURITY.md) and an anonymous clone of the released tag. Hosted CI remains deferred.
 
 ## Candidate smoke check
 

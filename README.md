@@ -1,8 +1,8 @@
 # JSON Browser
 
-A native Rust desktop browser for local and HTTPS JSON applications. Define controls, state and actions in a JSON file and run it as a desktop app. Taffy handles layout, Parley shapes text and Vello CPU renders the window.
+JSON Browser runs desktop applications written in JSON. A single file can describe a form, connect its fields to a list, and choose which edits survive a restart. The Rust runtime opens local files and HTTPS documents in a native window.
 
-This source preview starts a new Git history. Earlier commit IDs in the documentation identify historical test inputs in the original repository. See the [release scope](docs/planning/active/os1-public-preview/Release-Plan.md).
+**Developer preview · v0.1.0-preview.1** · Build from source with Rust 1.99.0. The first example needs no server. See the [release notes](RELEASE_NOTES.md) for tested platforms and known limits.
 
 ## Try the reading journal
 
@@ -19,35 +19,33 @@ To build your own app, follow [Write your first application](docs/FIRST_APPLICAT
 
 Open the repository folder in VS Code for offline completion and diagnostics in example pages and `*.page.json` files. Other projects can use the same [editor setup](docs/JSON_FORMAT.md#editor-completion).
 
-## Portable Windows preview
-
-P1.7 supplies an internal default Windows x64 GNU archive with examples,
-authoring/validation/API instructions, build metadata, checksums and notice texts.
-See [build reproduction](docs/BUILD_WINDOWS_PREVIEW.md) and the
-[archive start guide](docs/preview/README.md). The second-PC trial closed within its
-[documented scope](docs/planning/finished/p1-developer-preview/P1.7-Windows-Preview.md).
-
 ## Setup
 
-Use Rust 1.99.0, selected by `rust-toolchain.toml`, with rustfmt and Clippy. Keep Cargo.lock in version control. Local Windows verification used x86_64-pc-windows-gnu. Hosted CI is deferred; its prepared manual workflow declares x86_64-pc-windows-msvc on Windows Server 2025. See [contributor setup and prepared CI coverage](CONTRIBUTING.md); no hosted platform result is claimed.
+Install Git and [rustup](https://rustup.rs/). The repository pins Rust 1.99.0, rustfmt and Clippy. The first build may download the toolchain and locked dependencies.
 
-On Windows, an MSVC toolchain requires Microsoft C++ Build Tools with the Desktop development with C++ workload and Windows SDK. A GNU toolchain requires matching MinGW tools. If this checkout already contains the optional workspace-local GNU toolchain under `.tools/`, enable it for the current PowerShell session:
+- **Windows x64.** The tested GNU setup uses matching MinGW tools. For an MSVC setup, install Visual Studio Build Tools with Desktop development with C++ and the Windows SDK. The [contributor guide](CONTRIBUTING.md#setup-and-first-check) covers both setups.
+- **Linux.** An earlier revision ran on Ubuntu 24.04.5 x86_64 with Xfce and Xorg. The [Linux setup record](docs/planning/finished/p1-developer-preview/P1.9-Linux-Verification.md#build-and-environment) lists the desktop packages used in that trial.
 
-```powershell
-. .\scripts\use-local-rust.ps1
+If you already extracted the source, open a terminal in its root directory. Otherwise, clone the repository.
+
+```sh
+git clone https://github.com/KGBranko/json-browser-rs.git
+cd json-browser-rs
 ```
 
-A normal system Rust installation needs no helper. The helper uses Rust's bundled GNU linker with w64devkit binutils; the compiled executable uses Windows system DLLs and does not require `.tools` at runtime.
+Run the [journal commands](#try-the-reading-journal) above. Standard Rust installations need no helper. Maintainers with an existing workspace-local GNU toolchain in `.tools/` can instead enable it in PowerShell with `. .\scripts\use-local-rust.ps1`.
 
-The default browser was built and exercised on Ubuntu 24.04.5 x86_64 with Xfce and Xorg. The trial covered the file picker, keyboard editing, Orca, scrolling and API access. For the tested packages, including the GTK desktop portal and X11 keyboard library, see the [Linux setup and verification record](docs/planning/finished/p1-developer-preview/P1.9-Linux-Verification.md).
+## Portable Windows preview
+
+This release contains source only. The [archive guide](docs/preview/README.md) and [build recipe](docs/BUILD_WINDOWS_PREVIEW.md) describe a separate internal Windows trial.
 
 ## Build and run
 
 From the repository root:
 
 ```powershell
-cargo build --workspace
-cargo run -p json-browser -- examples/task-manager.json
+cargo build --locked --workspace
+cargo run --locked -p json-browser -- examples/task-manager.json
 ```
 
 Open any local document by passing its path:
@@ -194,11 +192,11 @@ Document loading and errors appear below navigation without moving focus. Addres
 
 The document reserves a 16 logical pixel strip on the right, so its scrollbar cannot cover controls. The strip remains reserved when content fits; the track and thumb disappear. Dragging retains editor focus, and scrollbar gestures never activate the document underneath. Plain page keys scroll the document with a little overlap; Home/End retain caret/option navigation in focused editors/selects, including the address editor. Modified editing shortcuts retain their existing meanings. Focus loss, cursor departure, close and document replacement cancel a scrollbar drag.
 
-**Bookmarks** saves document locations in the local browser profile. Choose **Save current** or press **Ctrl+D**. Use **Previous** and **Next** to choose a saved location, then **Open bookmark**. To rename it, edit **Bookmark name** and choose **Rename**. **Remove** deletes the selected bookmark. Saving the same location again keeps its existing name. The refreshed internal Windows preview includes bookmarks and mouse drag selection.
+**Bookmarks** saves document locations in the local browser profile. Choose **Save current** or press **Ctrl+D**. Use **Previous** and **Next** to choose a saved location, then **Open bookmark**. To rename it, edit **Bookmark name** and choose **Rename**. **Remove** deletes the selected bookmark. Saving the same location again keeps its existing name.
 
 Following a section link adds one stop to the tab’s history. Back returns to the link and Forward returns to the heading, keeping live edits and expanded sections. Scrolling and Find results add no stops. When moving between documents, Back and Forward reopen each document at the vertical position where you left that visit. If the document is now shorter, scrolling stops at its new bottom. History changes only after success; Refresh adds no entry, and a new navigation clears forward entries. Opening the current source again adds no duplicate entry. Explicitly typing a local path is allowed while viewing a remote document; remote JSON actions remain unable to open local files. Clipboard paste edits the address without opening it; Enter is still required to navigate.
 
-Open uses a single native file picker, starting in the current local document's directory when available. Choose a JSON file or switch to All files. Cancellation keeps the live application, address edit and history; native dialog focus loss still clears focus and held input. Invalid files keep the application and show document-load feedback. A newer load, committed replacement or shutdown makes an outstanding selection stale. Open is a browser gesture, including when viewing HTTPS; documents cannot invoke it. Linux uses `rfd`'s XDG portal integration (a supported desktop portal and libdbus, with Zenity fallback); Linux native verification remains a later batch.
+Open uses a single native file picker, starting in the current local document's directory when available. Choose a JSON file or switch to All files. Cancellation keeps the live application, address edit and history; native dialog focus loss still clears focus and held input. Invalid files keep the application and show document-load feedback. A newer load, committed replacement or shutdown makes an outstanding selection stale. Open is a browser gesture, including when viewing HTTPS; documents cannot invoke it. Linux uses `rfd`'s XDG portal integration (a supported desktop portal and libdbus, with Zenity fallback). The [earlier Ubuntu trial](docs/planning/finished/p1-developer-preview/P1.9-Linux-Verification.md) exercised the GTK portal.
 
 The task manager's Task manager help button opens its sibling JSON document. Relative navigate paths resolve from the current file's directory or HTTPS URL. The destination becomes the new reload source; an embedded document needs an absolute path or HTTPS URL. Remote documents can navigate only to HTTPS documents and cannot open local files. Both reference documents can be served together over HTTPS without changing their relative links.
 
@@ -229,8 +227,7 @@ Restart with the same source and directory to restore tasks. Each file is bounde
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for ordinary setup, application/guest/fork
 paths, crate boundaries, compatibility policy, issues/PRs and exact CI coverage.
-Report vulnerabilities through [SECURITY.md](SECURITY.md); the selected private
-GitHub form must be enabled when this currently private repository is published.
+Follow the [private reporting instructions](SECURITY.md) for suspected vulnerabilities.
 
 | Crate | Responsibility |
 | --- | --- |
@@ -355,7 +352,7 @@ The standalone EX3 host supports [signed local service providers](docs/SIGNED_EX
 
 ## Supported scope and limitations
 
-- Local/HTTPS JSON loading, reload, navigation, native Open/Ctrl+O and session tabs, with opt-in local application data. The Windows preview uses a portable ZIP. Native accessibility and the file picker have Windows verification. Each tab keeps its own history for the current session.
+- Local/HTTPS JSON loading, reload, navigation, native Open/Ctrl+O and session tabs, with opt-in local application data. Native accessibility and the file picker have Windows verification. Each tab keeps its own history for the current session.
 - Flat scalar state plus declared arrays of flat records with fixed schemas, immutable string keys and one-level repeats. Collection fields may contain LF; keys and values bound to `input` remain single-line.
 - Dynamic bindings for visible, enabled, color and background. Colors use validated literal/conditional palettes; dynamic fonts/layout are unsupported.
 - Long documents scroll vertically with the mouse wheel, middle-click autoscroll, keyboard or right-hand scrollbar. Nested and horizontal scrolling are unsupported.
@@ -385,6 +382,8 @@ for preview packaging. No release archive is produced by contributor CI.
 - [HTTPS loading](docs/planning/finished/m8-m13-application-features/M8-HTTPS-Document-Loading.md) and [browser navigation](docs/planning/finished/m8-m13-application-features/M9-Browser-Navigation.md): M8–M9 completion records.
 
 ## Roadmap
+
+This source preview starts a new Git history. Earlier commit IDs in the documentation refer to the original development history.
 
 The current workstream is the [first open-source developer preview](docs/planning/active/os1-public-preview/Release-Plan.md). The first release is scoped to the default browser built from source.
 

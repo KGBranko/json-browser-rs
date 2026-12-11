@@ -1,24 +1,20 @@
 # Write your first application
 
-This tutorial uses the default browser, without a server or extension build.
-With the portable Windows preview, open PowerShell in the extracted folder and
-remember the executable's absolute path before changing to your author directory:
-
-```powershell
-$browser = (Resolve-Path .\json-browser.exe).Path
-```
-
-No Rust or Python is needed for that path. If working from the source checkout,
-use the [README setup](../README.md#setup) to build it with Rust 1.99.0 instead:
+Build the default browser from the repository root using the
+[Windows prerequisites](../README.md#setup). This PowerShell tutorial needs
+no server or extension build.
 
 ```powershell
 cargo build --locked --workspace
 $browser = (Resolve-Path .\target\debug\json-browser.exe).Path
 ```
 
-Keep this terminal open. The commands below use `$browser` from either setup.
-The [portable preview guide](preview/README.md) explains archive identity and the
-separate Windows/human trial; it is not a claim of accepted release readiness.
+Keep this terminal open. The absolute path in `$browser` lets you run your
+application from a different folder.
+
+If you already have the separate [internal Windows archive](preview/README.md),
+skip the build and set `$browser = (Resolve-Path .\json-browser.exe).Path` in
+its extracted folder. The source preview does not include that executable.
 
 ## Create and validate
 

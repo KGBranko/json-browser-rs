@@ -13,23 +13,21 @@ Install Git and Rust through [rustup](https://rustup.rs/). The checked-in
 command may download that toolchain and dependencies; keep all checked-in
 `Cargo.lock` files and use `--locked`.
 
-On Windows, the prepared CI host is **Windows Server 2025, x86_64 MSVC**. Install
-Visual Studio Build Tools with Desktop development with C++ and a Windows SDK;
-then install the standard Windows MSVC Rust toolchain. Existing Windows GNU
-setups are also usable and have local evidence, but are not the hosted CI target.
-The ignored `.tools/` directory and its optional helper are not prerequisites.
+Windows checks for the source preview used the x64 GNU Rust toolchain with
+MinGW. The prepared hosted job targets Windows Server 2025 x64 MSVC and has
+not run. For MSVC, install Visual Studio Build Tools with Desktop development
+with C++ and a Windows SDK. A standard installation needs no `.tools/` folder.
+
+Skip the first two commands if you are already in the source directory.
 
 ```powershell
-git clone https://github.com/KGBranko/json-browser.git
-cd json-browser
+git clone https://github.com/KGBranko/json-browser-rs.git
+Set-Location json-browser-rs
 rustup toolchain install 1.99.0 --profile minimal --component rustfmt --component clippy
 rustc -Vv
 cargo build --locked --workspace
-cargo run --locked -p json-browser -- examples/inputs.json
+cargo run --locked -p json-browser -- examples/reading-journal.json
 ```
-
-The repository is currently private; cloning requires access until the maintainer
-publishes it. The commands themselves use ordinary public Rust tooling.
 
 For Linux core development, use Rust 1.99.0, a C linker/compiler and standard
 build tools (on Ubuntu 24.04: `sudo apt-get install build-essential`). Protocol
@@ -41,7 +39,7 @@ cargo test --locked -p json-browser-protocol -p json-browser-engine
 cargo build --locked -p json-browser-protocol -p json-browser-engine
 ```
 
-The default browser passed on Ubuntu 24.04.5 x86_64 with Xfce, Xorg, the GTK
+An earlier revision of the default browser passed on Ubuntu 24.04.5 x86_64 with Xfce, Xorg, the GTK
 file picker portal and Orca. Include `libxkbcommon-x11-0` for X11 startup.
 The [Linux verification record](docs/planning/finished/p1-developer-preview/P1.9-Linux-Verification.md)
 lists the tested packages, workspace commands and native checks.
